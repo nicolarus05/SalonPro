@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Contacto — SalonFlow{% endblock %}
+
+{% block content %}
+<h1>Contacto</h1>
+<p>¿Tienes alguna pregunta? Rellena el formulario y te responderemos lo antes posible.</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% include "includes/turnstile.html" %}
+    <button type="submit" class="btn">Enviar mensaje</button>
+</form>
+{% endblock %}

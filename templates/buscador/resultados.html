@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar — SalonFlow{% endblock %}
+
+{% block content %}
+<h1>Resultados de búsqueda</h1>
+
+<form method="get" action="{% url 'buscador:buscar' %}">
+    <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Buscar…" required>
+    <button type="submit" class="btn">Buscar</button>
+</form>
+
+{% if query %}
+<p>Resultados para "<strong>{{ query }}</strong>":</p>
+
+{% if articulos %}
+<h2>Artículos del blog</h2>
+<ul>
+{% for articulo in articulos %}
+    <li>
+        <a href="{{ articulo.get_absolute_url }}">{{ articulo.titulo }}</a>
+        <p>{{ articulo.extracto }}</p>
+    </li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if planes %}
+<h2>Planes</h2>
+<ul>
+{% for plan in planes %}
+    <li>
+        <strong>{{ plan.nombre }}</strong> — {{ plan.descripcion_corta }}
+    </li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if not articulos and not planes %}
+<p>No se encontraron resultados.</p>
+{% endif %}
+
+{% endif %}
+{% endblock %}

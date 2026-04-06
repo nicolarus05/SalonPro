@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Blog — SalonFlow{% endblock %}
+
+{% block content %}
+<h1>Blog</h1>
+
+{% if categorias %}
+<nav>
+    <a href="{% url 'blog:listado' %}">Todos</a>
+    {% for cat in categorias %}
+    <a href="{% url 'blog:listado' %}?categoria={{ cat.slug }}">{{ cat.nombre }}</a>
+    {% endfor %}
+</nav>
+{% endif %}
+
+{% for articulo in page_obj %}
+<article>
+    {% if articulo.imagen_portada %}
+    <img src="{{ articulo.imagen_portada.url }}" alt="{{ articulo.titulo }}" style="max-width:300px;">
+    {% endif %}
+    <h2><a href="{{ articulo.get_absolute_url }}">{{ articulo.titulo }}</a></h2>
+    <p>{{ articulo.extracto }}</p>
+    <time>{{ articulo.publicado_en|date:"d/m/Y" }}</time>
+    {% if articulo.categoria %}
+    <span>{{ articulo.categoria.nombre }}</span>
+    {% endif %}
+</article>
+{% empty %}
+<p>No hay artículos publicados todavía.</p>
+{% endfor %}
+
+{% if page_obj.has_other_pages %}
+<nav>
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.categoria %}&categoria={{ request.GET.categoria }}{% endif %}">&laquo; Anterior</a>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+        <strong>{{ num }}</strong>
+        {% else %}
+        <a href="?page={{ num }}{% if request.GET.categoria %}&categoria={{ request.GET.categoria }}{% endif %}">{{ num }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.categoria %}&categoria={{ request.GET.categoria }}{% endif %}">Siguiente &raquo;</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

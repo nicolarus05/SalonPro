@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Perfil — SalonFlow{% endblock %}
+
+{% block content %}
+<h1>Mi Perfil</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Guardar cambios</button>
+</form>
+{% endblock %}

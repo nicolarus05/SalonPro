@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load core_tags %}
+
+{% block title %}SalonFlow — Software de gestión para salones de belleza{% endblock %}
+
+{% block content %}
+<section>
+    <h1>{% get_bloque_texto 'hero_titulo' %}</h1>
+    <p>{% get_bloque_texto 'hero_subtitulo' %}</p>
+    <a href="{% url 'planes:listado' %}" class="btn">Ver Planes</a>
+    <a href="{% url 'core:demo' %}" class="btn">Ver Demo</a>
+</section>
+
+<section>
+    <h2>{% get_bloque_texto 'landing_seccion_titulo' %}</h2>
+    <p>{% get_bloque_texto 'landing_seccion_contenido' %}</p>
+</section>
+
+<section>
+    <h2>Suscríbete al newsletter</h2>
+    <form method="post" action="{% url 'newsletter:suscribir' %}">
+        {% csrf_token %}
+        {{ newsletter_form.as_p }}
+        {% include "includes/turnstile.html" %}
+        <button type="submit" class="btn">Suscribirse</button>
+    </form>
+</section>
+{% endblock %}

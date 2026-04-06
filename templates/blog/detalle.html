@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ articulo.meta_title|default:articulo.titulo }} — SalonFlow{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ articulo.titulo }}</h1>
+    <p>
+        <time>{{ articulo.publicado_en|date:"d/m/Y" }}</time>
+        {% if articulo.categoria %}
+        &middot; <a href="{% url 'blog:listado' %}?categoria={{ articulo.categoria.slug }}">{{ articulo.categoria.nombre }}</a>
+        {% endif %}
+    </p>
+
+    {% if articulo.imagen_portada %}
+    <img src="{{ articulo.imagen_portada.url }}" alt="{{ articulo.titulo }}" style="max-width:100%;">
+    {% endif %}
+
+    <div>{{ articulo.contenido|safe }}</div>
+</article>
+
+<a href="{% url 'blog:listado' %}">&larr; Volver al blog</a>
+{% endblock %}

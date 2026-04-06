@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load core_tags %}
+
+{% block title %}Demo — SalonFlow{% endblock %}
+
+{% block content %}
+<h1>Demo de SalonFlow</h1>
+<div>{% get_bloque_texto 'demo_contenido' %}</div>
+<div style="background:#F3F4F6; padding:2rem; text-align:center; margin:2rem 0;">
+    <img src="https://placehold.co/800x450?text=Vídeo+Demo" alt="Vídeo demo de SalonFlow" style="max-width:100%;">
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% load static core_tags %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SalonFlow{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}SalonFlow — Software de gestión para salones de belleza{% endblock %}">
+
+    {# Fase 3: aquí se añadirá Tailwind CSS compilado #}
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #1F2937; background: #FAFAFA; margin: 0; padding: 0; }
+        header, footer { background: #1F2937; color: #FAFAFA; padding: 1rem 2rem; }
+        header a, footer a { color: #D4AF37; text-decoration: none; margin-right: 1rem; }
+        main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+        .btn { display: inline-block; background: #D4AF37; color: #1F2937; padding: 0.6rem 1.5rem; border: none; cursor: pointer; font-weight: bold; text-decoration: none; }
+        .btn:hover { opacity: 0.85; }
+        .messages li { padding: 0.5rem; margin-bottom: 0.5rem; list-style: none; }
+        .messages .success { background: #d4edda; color: #155724; }
+        .messages .error { background: #f8d7da; color: #721c24; }
+        .messages .info { background: #d1ecf1; color: #0c5460; }
+        form label { display: block; margin-top: 0.8rem; font-weight: 600; }
+        form input, form textarea, form select { width: 100%; padding: 0.5rem; box-sizing: border-box; border: 1px solid #ccc; margin-top: 0.3rem; }
+        form button { margin-top: 1rem; }
+        .errorlist { color: #721c24; padding-left: 0; list-style: none; font-size: 0.9rem; }
+    </style>
+
+    {% if ga4_id %}
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_id }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ ga4_id }}');
+    </script>
+    {% endif %}
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'core:landing' %}"><strong>SalonFlow</strong></a>
+            <a href="{% url 'core:caracteristicas' %}">Características</a>
+            <a href="{% url 'planes:listado' %}">Planes</a>
+            <a href="{% url 'core:demo' %}">Demo</a>
+            <a href="{% url 'blog:listado' %}">Blog</a>
+            <a href="{% url 'contacto:contacto' %}">Contacto</a>
+            <a href="{% url 'buscador:buscar' %}">🔍 Buscar</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'usuarios:perfil' %}">Mi Perfil</a>
+                <a href="{% url 'usuarios:logout' %}">Salir</a>
+            {% else %}
+                <a href="{% url 'usuarios:login' %}">Iniciar Sesión</a>
+                <a href="{% url 'usuarios:registro' %}">Registro</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>
+            <a href="{% url 'core:sobre_nosotros' %}">Sobre Nosotros</a>
+            <a href="{% url 'core:aviso_legal' %}">Aviso Legal</a>
+            <a href="{% url 'core:privacidad' %}">Privacidad</a>
+            <a href="{% url 'core:cookies' %}">Cookies</a>
+        </p>
+        <p>&copy; 2026 SalonFlow. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

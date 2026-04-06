@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Planes y Precios — SalonFlow{% endblock %}
+
+{% block content %}
+<h1>Planes y Precios</h1>
+
+<div style="display:flex; flex-wrap:wrap; gap:2rem; justify-content:center;">
+{% for plan in planes %}
+<div style="border:1px solid #ccc; padding:1.5rem; max-width:350px; {% if plan.destacado %}border-color:#D4AF37; border-width:2px;{% endif %}">
+    {% if plan.destacado %}<span style="color:#D4AF37; font-weight:bold;">★ Recomendado</span>{% endif %}
+    <h2>{{ plan.nombre }}</h2>
+    <p>{{ plan.descripcion_corta }}</p>
+
+    <p style="font-size:2rem; font-weight:bold;">{{ plan.precio_mensual }} €<small>/mes</small></p>
+    {% if plan.precio_anual %}
+    <p>{{ plan.precio_anual }} €/año</p>
+    {% endif %}
+
+    <ul>
+    {% for caract in plan.caracteristicas.all %}
+        <li>
+            {% if caract.incluido %}✓{% else %}✗{% endif %}
+            {{ caract.texto }}
+        </li>
+    {% endfor %}
+    </ul>
+
+    {% if plan.contenido %}
+    <details>
+        <summary>Más información</summary>
+        <div>{{ plan.contenido|safe }}</div>
+    </details>
+    {% endif %}
+</div>
+{% empty %}
+<p>No hay planes disponibles en este momento.</p>
+{% endfor %}
+</div>
+{% endblock %}

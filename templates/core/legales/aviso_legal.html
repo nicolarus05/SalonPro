@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load core_tags %}
+
+{% block title %}Aviso Legal — SalonFlow{% endblock %}
+
+{% block content %}
+<h1>Aviso Legal</h1>
+<div>{% get_bloque_texto 'aviso_legal_contenido' %}</div>
+{% endblock %}
