@@ -2,8 +2,12 @@
 Servicio de envío de emails transaccionales vía Brevo (SMTP de Django).
 """
 
+import logging
+
 from django.conf import settings
 from django.core.mail import send_mail
+
+logger = logging.getLogger(__name__)
 
 
 def notificar_nuevo_contacto(contacto):
@@ -22,13 +26,15 @@ def notificar_nuevo_contacto(contacto):
         f"Puedes gestionar este contacto desde el panel de administración."
     )
 
-    send_mail(
-        subject=asunto,
-        message=cuerpo,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[settings.EMAIL_ADMIN],
-        fail_silently=True,
-    )
+    try:
+        send_mail(
+            subject=asunto,
+            message=cuerpo,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[settings.EMAIL_ADMIN],
+        )
+    except Exception:
+        logger.exception("Error enviando email de contacto: %s", contacto.email)
 
 
 def notificar_nuevo_registro(user):
@@ -44,10 +50,12 @@ def notificar_nuevo_registro(user):
         f"Fecha: {user.date_joined.strftime('%d/%m/%Y %H:%M')}\n"
     )
 
-    send_mail(
-        subject=asunto,
-        message=cuerpo,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[settings.EMAIL_ADMIN],
-        fail_silently=True,
-    )
+    try:
+        send_mail(
+            subject=asunto,
+            message=cuerpo,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[settings.EMAIL_ADMIN],
+        )
+    except Exception:
+        logger.exception("Error enviando email de registro: %s", user.email)

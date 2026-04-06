@@ -1,7 +1,9 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 
 from apps.core.email_service import notificar_nuevo_registro
 from apps.core.turnstile import verificar_turnstile
@@ -39,19 +41,22 @@ def login_view(request):
         return redirect("usuarios:perfil")
 
     if request.method == "POST":
-        username = request.POST.get("username", "").strip()
-        password = request.POST.get("password", "")
-        user = authenticate(request, username=username, password=password)
-
-        if user is not None:
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
             login(request, user)
-            # Redirigir a la URL solicitada o al perfil por defecto
-            next_url = request.GET.get("next", "usuarios:perfil")
+            next_url = request.GET.get("next", "")
+            if not url_has_allowed_host_and_scheme(
+                next_url, allowed_hosts={request.get_host()}
+            ):
+                next_url = "usuarios:perfil"
             return redirect(next_url)
         else:
             messages.error(request, "Usuario o contraseña incorrectos.")
+    else:
+        form = AuthenticationForm()
 
-    return render(request, "usuarios/login.html")
+    return render(request, "usuarios/login.html", {"form": form})
 
 
 def logout_view(request):

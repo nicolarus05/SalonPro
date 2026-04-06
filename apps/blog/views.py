@@ -1,7 +1,7 @@
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
 
-from .models import Articulo
+from .models import Articulo, Categoria
 
 
 def listado(request):
@@ -10,11 +10,18 @@ def listado(request):
         estado=Articulo.PUBLICADO
     ).select_related("categoria")
 
+    categoria_slug = request.GET.get("categoria")
+    if categoria_slug:
+        articulos_qs = articulos_qs.filter(categoria__slug=categoria_slug)
+
     paginator = Paginator(articulos_qs, 6)
     page = request.GET.get("page")
-    articulos = paginator.get_page(page)
+    page_obj = paginator.get_page(page)
 
-    return render(request, "blog/listado.html", {"articulos": articulos})
+    return render(request, "blog/listado.html", {
+        "page_obj": page_obj,
+        "categorias": Categoria.objects.all(),
+    })
 
 
 def detalle(request, slug):

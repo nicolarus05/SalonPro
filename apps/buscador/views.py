@@ -27,6 +27,6 @@ def buscar(request):
 
     return render(request, "buscador/resultados.html", {
         "query": query,
-        "resultados_blog": resultados_blog,
-        "resultados_planes": resultados_planes,
+        "articulos": resultados_blog,
+        "planes": resultados_planes,
     })

@@ -118,8 +118,8 @@ AUTH_USER_MODEL = "usuarios.CustomUser"
 # ---------------------------------------------------------------------------
 # Autenticación y redirecciones
 # ---------------------------------------------------------------------------
-LOGIN_URL = "/usuarios/login/"
-LOGIN_REDIRECT_URL = "/usuarios/perfil/"
+LOGIN_URL = "usuarios:login"
+LOGIN_REDIRECT_URL = "usuarios:perfil"
 LOGOUT_REDIRECT_URL = "/"
 
 # ---------------------------------------------------------------------------
