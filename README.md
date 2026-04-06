@@ -1,6 +1,6 @@
-# SalonLH — Web Comercial y Captación de Leads
+# SalonFlow — Web Comercial y Captación de Leads
 
-Plataforma web pública orientada a la presentación, generación de confianza y captación de clientes para el software SaaS **SalonLH** (gestión de salones de belleza).
+Plataforma web pública orientada a la presentación, generación de confianza y captación de clientes para el software SaaS **SalonFlow** (gestión de salones de belleza).
 
 **Fecha límite de lanzamiento:** 19 de Abril de 2026
 
@@ -22,7 +22,7 @@ Plataforma web pública orientada a la presentación, generación de confianza y
 
 ## Descripción del Proyecto
 
-SalonLH es una web comercial de tipo **MVP** cuyo objetivo es convertir visitas en leads cualificados para el software SaaS homónimo de gestión de salones de belleza.
+SalonFlow es una web comercial de tipo **MVP** cuyo objetivo es convertir visitas en leads cualificados para el software SaaS homónimo de gestión de salones de belleza.
 
 El alcance descarta deliberadamente pagos online, chats en vivo y paneles complejos para priorizar:
 
@@ -38,13 +38,24 @@ El desarrollo sigue el enfoque ***Content-Last***: la arquitectura y la lógica 
 
 | Capa | Tecnología |
 |---|---|
-| Backend | Django (Python) |
+| Lenguaje | Python 3.12 |
+| Backend | Django 5.x |
 | Frontend | Plantillas HTML + Tailwind CSS + JavaScript nativo |
-| Base de Datos | PostgreSQL / MySQL (aislada del SaaS principal) |
+| Editor Rich Text | CKEditor 5 (`django-ckeditor-5`) |
+| Base de Datos | MySQL / MariaDB (nativa en IONOS/Plesk) |
 | Hosting | IONOS gestionado con Plesk |
 | Despliegue | Gunicorn / Passenger + HTTPS |
 
-> La estética del sitio es elegante, con tonos claros y dorados.
+### Diseño Visual
+
+| Elemento | Valor |
+|---|---|
+| Color principal (dorado) | `#D4AF37` — botones, acentos, highlights |
+| Fondo principal | `#FAFAFA` — casi blanco, más elegante que `#FFFFFF` |
+| Texto principal | `#1F2937` — Tailwind `gray-800`, evita el negro puro |
+| Fondos secundarios / tarjetas | `#F3F4F6` — Tailwind `gray-100` |
+| Titulares (H1, H2, H3) | **Playfair Display** — serif de lujo (Google Fonts) |
+| Cuerpo y botones | **Inter** — sans-serif limpia y legible (Google Fonts) |
 
 ---
 
@@ -82,11 +93,28 @@ project/
 
 ### Decisiones de Arquitectura Relevantes
 
-- **`CustomUser`** hereda de `AbstractUser`. Rol inicial único para separar leads de administradores.
+- **`CustomUser`** hereda de `AbstractUser`. Rol inicial único para separar leads de administradores. Al hacer login el usuario aterriza en `/usuarios/perfil/`, donde puede ver y editar sus datos y un banner estático de *"Próximamente: acceso al panel de control"*. No hay dashboard complejo en este MVP.
 - **`BloqueTexto`** (app `core`): abstrae los textos de la Landing Page sin tocar HTML de producción. Se usa mediante la template tag `{% get_bloque_texto 'alias' %}`.
 - **`Contactos` / `Newsletter`**: acción en el Django Admin para exportar registros en `.CSV`.
-- **`Planes` / `Blog`**: campos Rich Text (CKEditor o TinyMCE) y campos SEO (`meta_title`, `meta_description`).
+- **`Planes` / `Blog`**: campos Rich Text con **CKEditor 5** y campos SEO (`meta_title`, `meta_description`).
 - **Seguridad:** contraseñas con mínimo 8 caracteres y una mayúscula (validadores Django). Campos booleanos de aceptación RGPD con timestamp en `contacto`, `newsletter` y `usuarios`.
+
+### Páginas y Rutas Definitivas
+
+| Ruta | Descripción |
+|---|---|
+| `/` | Inicio / Landing Page |
+| `/caracteristicas/` | Explicación detallada del software |
+| `/planes/` | Catálogo de precios |
+| `/demo/` | Vídeo / capturas interactivas |
+| `/blog/` | Listado de artículos |
+| `/blog/<slug>/` | Detalle del artículo |
+| `/sobre-nosotros/` | Equipo / misión |
+| `/contacto/` | Formulario público |
+| `/usuarios/registro/` | Registro de nuevo usuario |
+| `/usuarios/login/` | Inicio de sesión |
+| `/usuarios/perfil/` | Área privada ligera |
+| `/legales/` | Aviso legal, privacidad y cookies |
 
 ---
 
@@ -126,25 +154,28 @@ SECRET_KEY=tu_clave_secreta_django
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 
-# Base de datos
-DB_ENGINE=django.db.backends.postgresql
-DB_NAME=salonlh_db
+# Base de datos (MySQL / MariaDB)
+DB_ENGINE=django.db.backends.mysql
+DB_NAME=salonflow_db
 DB_USER=usuario
 DB_PASSWORD=contraseña
 DB_HOST=localhost
-DB_PORT=5432
+DB_PORT=3306
 
-# Brevo
+# Brevo — correos transaccionales
 BREVO_API_KEY=tu_api_key_brevo
-EMAIL_ADMIN=admin@tusitio.com
+EMAIL_FROM=no-reply@salonflow.com
+EMAIL_ADMIN=hola@salonflow.com
 
 # Cloudflare Turnstile
 TURNSTILE_SITE_KEY=tu_site_key
 TURNSTILE_SECRET_KEY=tu_secret_key
 
-# Google Analytics
+# Google Analytics 4
 GA4_MEASUREMENT_ID=G-XXXXXXXXXX
 ```
+
+> **Importante:** antes del despliegue en producción, verifica el dominio `salonflow.com` en los registros DNS de IONOS (registros SPF y DKIM) para que Brevo pueda firmar los correos salientes y no acaben en spam.
 
 ---
 
@@ -210,4 +241,4 @@ El servidor de producción es un VPS de **IONOS** gestionado mediante el panel *
 
 ---
 
-> **Nota:** este repositorio corresponde exclusivamente a la web comercial de captación de leads. El software SaaS SalonLH reside en un repositorio y dominio independientes.
+> **Nota:** este repositorio corresponde exclusivamente a la web comercial de captación de leads. El software SaaS SalonFlow reside en un repositorio y dominio independientes.
