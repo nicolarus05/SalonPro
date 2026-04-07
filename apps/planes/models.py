@@ -4,7 +4,7 @@ from django_ckeditor_5.fields import CKEditor5Field
 
 class Plan(models.Model):
     """
-    Plan de precios del software SalonFlow.
+    Plan de precios del software Salon Hair Studio.
     Incluye campos SEO y contenido enriquecido con CKEditor 5.
     """
 

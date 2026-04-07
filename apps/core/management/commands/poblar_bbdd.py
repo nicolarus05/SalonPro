@@ -77,7 +77,7 @@ class Command(BaseCommand):
                 destacado=(i == 1),  # el segundo plan es "Recomendado"
                 activo=True,
                 orden=i,
-                meta_title=f"Plan {nombre} — SalonFlow",
+                meta_title=f"Plan {nombre} — Salon Hair Studio",
                 meta_description=fake.sentence(nb_words=20)[:160],
             )
 

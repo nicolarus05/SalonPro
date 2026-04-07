@@ -1,9 +1,18 @@
 {% extends "base.html" %}
 
-{% block title %}Mensaje enviado — SalonFlow{% endblock %}
+{% block title %}Mensaje enviado — Salon Hair Studio{% endblock %}
 
 {% block content %}
-<h1>¡Gracias por contactarnos!</h1>
-<p>Hemos recibido tu mensaje correctamente. Te responderemos lo antes posible.</p>
-<a href="{% url 'core:landing' %}">Volver al inicio</a>
+<section class="section-padding">
+    <div class="container-narrow text-center">
+        <div class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-8">
+            <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+        </div>
+        <h1 class="font-heading text-3xl md:text-4xl font-bold text-dark mb-4">¡Gracias por contactarnos!</h1>
+        <p class="text-gray-500 text-lg mb-8">Hemos recibido tu mensaje correctamente. Te responderemos lo antes posible.</p>
+        <a href="{% url 'core:landing' %}" class="btn-gold">Volver al inicio</a>
+    </div>
+</section>
 {% endblock %}

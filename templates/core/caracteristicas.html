@@ -1,9 +1,55 @@
 {% extends "base.html" %}
 {% load core_tags %}
 
-{% block title %}Características — SalonFlow{% endblock %}
+{% block title %}Características — Salon Hair Studio{% endblock %}
 
 {% block content %}
-<h1>Características de SalonFlow</h1>
-<div>{% get_bloque_texto 'caracteristicas_contenido' %}</div>
+<section class="section-padding">
+    <div class="container-narrow">
+        <div class="text-center mb-16">
+            <h1 class="font-heading text-4xl md:text-5xl font-bold text-dark mb-4">Características de Salon Hair Studio</h1>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto">Todo lo que necesitas para gestionar tu salón de belleza en una sola plataforma.</p>
+        </div>
+        <div class="prose max-w-none">
+            {% get_bloque_texto 'caracteristicas_contenido' %}
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card p-8">
+                <div class="text-3xl mb-4">📅</div>
+                <h3 class="font-heading text-xl font-bold mb-2">Agenda inteligente</h3>
+                <p class="text-gray-500">Gestiona citas, recordatorios y disponibilidad de tu equipo desde un solo lugar.</p>
+            </div>
+            <div class="card p-8">
+                <div class="text-3xl mb-4">💳</div>
+                <h3 class="font-heading text-xl font-bold mb-2">Facturación integrada</h3>
+                <p class="text-gray-500">Genera facturas, controla cobros y lleva las cuentas de tu salón al día.</p>
+            </div>
+            <div class="card p-8">
+                <div class="text-3xl mb-4">📊</div>
+                <h3 class="font-heading text-xl font-bold mb-2">Estadísticas en tiempo real</h3>
+                <p class="text-gray-500">Visualiza ingresos, servicios más solicitados y rendimiento del equipo.</p>
+            </div>
+            <div class="card p-8">
+                <div class="text-3xl mb-4">👥</div>
+                <h3 class="font-heading text-xl font-bold mb-2">Gestión de clientes</h3>
+                <p class="text-gray-500">Fichas con historial de servicios, preferencias y comunicaciones.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container-narrow text-center">
+        <h2 class="font-heading text-3xl font-bold mb-6">¿Listo para probarlo?</h2>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="{% url 'core:demo' %}" class="btn-gold">Ver Demo</a>
+            <a href="{% url 'planes:listado' %}" class="btn-outline">Ver Planes</a>
+        </div>
+    </div>
+</section>
 {% endblock %}

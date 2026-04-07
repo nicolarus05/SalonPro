@@ -1,0 +1,25 @@
+{
+  "name": "salonpro",
+  "version": "1.0.0",
+  "description": "Plataforma web pública orientada a la presentación, generación de confianza y captación de clientes para el software SaaS **Salon Hair Studio** (gestión de salones de belleza).",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./static/src/input.css -o ./static/css/styles.css --watch",
+    "build": "npx @tailwindcss/cli -i ./static/src/input.css -o ./static/css/styles.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicolarus05/SalonPro.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nicolarus05/SalonPro/issues"
+  },
+  "homepage": "https://github.com/nicolarus05/SalonPro#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "tailwindcss": "^4.2.2"
+  }
+}

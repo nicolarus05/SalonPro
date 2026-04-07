@@ -1,28 +1,89 @@
 {% extends "base.html" %}
 {% load core_tags %}
 
-{% block title %}SalonFlow — Software de gestión para salones de belleza{% endblock %}
+{% block title %}Salon Hair Studio — Software de gestión para salones de belleza{% endblock %}
 
 {% block content %}
-<section>
-    <h1>{% get_bloque_texto 'hero_titulo' %}</h1>
-    <p>{% get_bloque_texto 'hero_subtitulo' %}</p>
-    <a href="{% url 'planes:listado' %}" class="btn">Ver Planes</a>
-    <a href="{% url 'core:demo' %}" class="btn">Ver Demo</a>
+{# ─── HERO ─── #}
+<section class="relative bg-dark text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-gold/20 to-transparent"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 text-center">
+        <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            {% get_bloque_texto 'hero_titulo' %}
+        </h1>
+        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10">
+            {% get_bloque_texto 'hero_subtitulo' %}
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="{% url 'planes:listado' %}" class="btn-gold text-lg">Ver Planes</a>
+            <a href="{% url 'core:demo' %}" class="btn-outline !border-white !text-white hover:!bg-white hover:!text-dark text-lg">Ver Demo</a>
+        </div>
+    </div>
 </section>
 
-<section>
-    <h2>{% get_bloque_texto 'landing_seccion_titulo' %}</h2>
-    <p>{% get_bloque_texto 'landing_seccion_contenido' %}</p>
+{# ─── FEATURES HIGHLIGHT ─── #}
+<section class="section-padding bg-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-heading text-3xl md:text-4xl font-bold text-dark mb-4">
+                {% get_bloque_texto 'landing_seccion_titulo' %}
+            </h2>
+            <p class="text-gray-500 max-w-2xl mx-auto text-lg">
+                {% get_bloque_texto 'landing_seccion_contenido' %}
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="card p-8 text-center">
+                <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mx-auto mb-5">
+                    <span class="text-2xl">📅</span>
+                </div>
+                <h3 class="font-heading text-xl font-bold mb-2">Gestión de Citas</h3>
+                <p class="text-gray-500">Agenda inteligente con recordatorios automáticos para tus clientes.</p>
+            </div>
+            <div class="card p-8 text-center">
+                <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mx-auto mb-5">
+                    <span class="text-2xl">💰</span>
+                </div>
+                <h3 class="font-heading text-xl font-bold mb-2">Control de Ingresos</h3>
+                <p class="text-gray-500">Facturación y estadísticas en tiempo real de tu negocio.</p>
+            </div>
+            <div class="card p-8 text-center">
+                <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mx-auto mb-5">
+                    <span class="text-2xl">👥</span>
+                </div>
+                <h3 class="font-heading text-xl font-bold mb-2">Base de Clientes</h3>
+                <p class="text-gray-500">Ficha detallada de cada cliente con historial de servicios.</p>
+            </div>
+        </div>
+    </div>
 </section>
 
-<section>
-    <h2>Suscríbete al newsletter</h2>
-    <form method="post" action="{% url 'newsletter:suscribir' %}">
-        {% csrf_token %}
-        {{ newsletter_form.as_p }}
-        {% include "includes/turnstile.html" %}
-        <button type="submit" class="btn">Suscribirse</button>
-    </form>
+{# ─── CTA + NEWSLETTER ─── #}
+<section class="section-padding bg-card">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-heading text-3xl font-bold text-dark mb-4">Mantente al día</h2>
+        <p class="text-gray-500 mb-8">Recibe novedades, consejos y ofertas exclusivas en tu bandeja de entrada.</p>
+        <form method="post" action="{% url 'newsletter:suscribir' %}" class="max-w-md mx-auto">
+            {% csrf_token %}
+            <div class="space-y-3">
+                <div>
+                    <label for="{{ newsletter_form.nombre.id_for_label }}" class="sr-only">{{ newsletter_form.nombre.label }}</label>
+                    {{ newsletter_form.nombre }}
+                </div>
+                <div>
+                    <label for="{{ newsletter_form.email.id_for_label }}" class="sr-only">{{ newsletter_form.email.label }}</label>
+                    {{ newsletter_form.email }}
+                </div>
+                <div class="flex items-start gap-2 text-sm text-gray-500">
+                    {{ newsletter_form.rgpd_aceptado }}
+                    <label for="{{ newsletter_form.rgpd_aceptado.id_for_label }}">{{ newsletter_form.rgpd_aceptado.label }}</label>
+                </div>
+            </div>
+            {% include "includes/turnstile.html" %}
+            <button type="submit" class="btn-gold w-full mt-4">Suscribirme</button>
+        </form>
+    </div>
 </section>
 {% endblock %}

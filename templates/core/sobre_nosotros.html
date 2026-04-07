@@ -1,9 +1,26 @@
 {% extends "base.html" %}
 {% load core_tags %}
 
-{% block title %}Sobre Nosotros — SalonFlow{% endblock %}
+{% block title %}Sobre Nosotros — Salon Hair Studio{% endblock %}
 
 {% block content %}
-<h1>Sobre Nosotros</h1>
-<div>{% get_bloque_texto 'sobre_nosotros_contenido' %}</div>
+<section class="section-padding">
+    <div class="container-narrow">
+        <div class="text-center mb-12">
+            <h1 class="font-heading text-4xl md:text-5xl font-bold text-dark mb-4">Sobre Nosotros</h1>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto">Conoce al equipo detrás de Salon Hair Studio.</p>
+        </div>
+        <div class="prose max-w-none">
+            {% get_bloque_texto 'sobre_nosotros_contenido' %}
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-card">
+    <div class="container-narrow text-center">
+        <h2 class="font-heading text-3xl font-bold mb-4">¿Tienes alguna pregunta?</h2>
+        <p class="text-gray-500 mb-8">Estaremos encantados de ayudarte.</p>
+        <a href="{% url 'contacto:contacto' %}" class="btn-gold">Contactar</a>
+    </div>
+</section>
 {% endblock %}

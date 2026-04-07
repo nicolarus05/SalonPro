@@ -14,7 +14,7 @@ def notificar_nuevo_contacto(contacto):
     """
     Envía un email al administrador cuando se recibe un nuevo mensaje de contacto.
     """
-    asunto = f"[SalonFlow] Nuevo mensaje de contacto: {contacto.nombre}"
+    asunto = f"[Salon Hair Studio] Nuevo mensaje de contacto: {contacto.nombre}"
     cuerpo = (
         f"Has recibido un nuevo mensaje de contacto.\n\n"
         f"Nombre: {contacto.nombre}\n"
@@ -41,7 +41,7 @@ def notificar_nuevo_registro(user):
     """
     Envía un email al administrador cuando un nuevo usuario se registra.
     """
-    asunto = f"[SalonFlow] Nuevo registro: {user.email}"
+    asunto = f"[Salon Hair Studio] Nuevo registro: {user.email}"
     cuerpo = (
         f"Se ha registrado un nuevo usuario.\n\n"
         f"Usuario: {user.username}\n"

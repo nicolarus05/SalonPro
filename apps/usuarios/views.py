@@ -27,7 +27,7 @@ def registro(request):
             user = form.save()
             notificar_nuevo_registro(user)
             login(request, user)
-            messages.success(request, "¡Bienvenido a SalonFlow! Tu cuenta ha sido creada.")
+            messages.success(request, "¡Bienvenido a Salon Hair Studio! Tu cuenta ha sido creada.")
             return redirect("usuarios:perfil")
     else:
         form = RegistroForm()

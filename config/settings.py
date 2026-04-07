@@ -1,5 +1,5 @@
 """
-Configuración de Django para el proyecto SalonFlow.
+Configuración de Django para el proyecto Salon Hair Studio.
 Web comercial y captación de leads.
 """
 
@@ -231,8 +231,8 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = os.getenv("BREVO_SMTP_LOGIN", "")
 EMAIL_HOST_PASSWORD = os.getenv("BREVO_SMTP_KEY", "")
-DEFAULT_FROM_EMAIL = os.getenv("EMAIL_FROM", "no-reply@salonflow.com")
-EMAIL_ADMIN = os.getenv("EMAIL_ADMIN", "hola@salonflow.com")
+DEFAULT_FROM_EMAIL = os.getenv("EMAIL_FROM", "no-reply@salonhairstudio.com")
+EMAIL_ADMIN = os.getenv("EMAIL_ADMIN", "hola@salonhairstudio.com")
 
 # ---------------------------------------------------------------------------
 # Cloudflare Turnstile

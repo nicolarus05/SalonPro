@@ -1,6 +1,6 @@
-# SalonFlow — Web Comercial y Captación de Leads
+﻿# Salon Hair Studio — Web Comercial y Captación de Leads
 
-Plataforma web pública orientada a la presentación, generación de confianza y captación de clientes para el software SaaS **SalonFlow** (gestión de salones de belleza).
+Plataforma web pública orientada a la presentación, generación de confianza y captación de clientes para el software SaaS **Salon Hair Studio** (gestión de salones de belleza).
 
 **Fecha límite de lanzamiento:** 19 de Abril de 2026
 
@@ -22,7 +22,7 @@ Plataforma web pública orientada a la presentación, generación de confianza y
 
 ## Descripción del Proyecto
 
-SalonFlow es una web comercial de tipo **MVP** cuyo objetivo es convertir visitas en leads cualificados para el software SaaS homónimo de gestión de salones de belleza.
+Salon Hair Studio es una web comercial de tipo **MVP** cuyo objetivo es convertir visitas en leads cualificados para el software SaaS homónimo de gestión de salones de belleza.
 
 El alcance descarta deliberadamente pagos online, chats en vivo y paneles complejos para priorizar:
 
@@ -156,7 +156,7 @@ ALLOWED_HOSTS=localhost,127.0.0.1
 
 # Base de datos (MySQL / MariaDB)
 DB_ENGINE=django.db.backends.mysql
-DB_NAME=salonflow_db
+DB_NAME=salonhairstudio_db
 DB_USER=usuario
 DB_PASSWORD=contraseña
 DB_HOST=localhost
@@ -164,8 +164,8 @@ DB_PORT=3306
 
 # Brevo — correos transaccionales
 BREVO_API_KEY=tu_api_key_brevo
-EMAIL_FROM=no-reply@salonflow.com
-EMAIL_ADMIN=hola@salonflow.com
+EMAIL_FROM=no-reply@salonhairstudio.com
+EMAIL_ADMIN=hola@salonhairstudio.com
 
 # Cloudflare Turnstile
 TURNSTILE_SITE_KEY=tu_site_key
@@ -175,7 +175,7 @@ TURNSTILE_SECRET_KEY=tu_secret_key
 GA4_MEASUREMENT_ID=G-XXXXXXXXXX
 ```
 
-> **Importante:** antes del despliegue en producción, verifica el dominio `salonflow.com` en los registros DNS de IONOS (registros SPF y DKIM) para que Brevo pueda firmar los correos salientes y no acaben en spam.
+> **Importante:** antes del despliegue en producción, verifica el dominio `salonhairstudio.com` en los registros DNS de IONOS (registros SPF y DKIM) para que Brevo pueda firmar los correos salientes y no acaben en spam.
 
 ---
 
@@ -241,4 +241,4 @@ El servidor de producción es un VPS de **IONOS** gestionado mediante el panel *
 
 ---
 
-> **Nota:** este repositorio corresponde exclusivamente a la web comercial de captación de leads. El software SaaS SalonFlow reside en un repositorio y dominio independientes.
+> **Nota:** este repositorio corresponde exclusivamente a la web comercial de captación de leads. El software SaaS Salon Hair Studio reside en un repositorio y dominio independientes.

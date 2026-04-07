@@ -37,5 +37,6 @@ build/
 Thumbs.db
 
 # Tailwind (compilados)
-static/css/output.css
+static/css/styles.css
 node_modules/
+package-lock.json

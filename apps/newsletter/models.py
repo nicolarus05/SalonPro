@@ -3,7 +3,7 @@ from django.db import models
 
 class Suscriptor(models.Model):
     """
-    Registro de usuarios suscritos al newsletter de SalonFlow.
+    Registro de usuarios suscritos al newsletter de Salon Hair Studio.
     Incluye campos RGPD con timestamp.
     """
 

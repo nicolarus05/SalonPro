@@ -1,40 +1,82 @@
 {% extends "base.html" %}
 
-{% block title %}Planes y Precios — SalonFlow{% endblock %}
+{% block title %}Planes y Precios — Salon Hair Studio{% endblock %}
 
 {% block content %}
-<h1>Planes y Precios</h1>
+<section class="section-padding">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h1 class="font-heading text-4xl md:text-5xl font-bold text-dark mb-4">Planes y Precios</h1>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto">Elige el plan que mejor se adapte a las necesidades de tu salón.</p>
+        </div>
 
-<div style="display:flex; flex-wrap:wrap; gap:2rem; justify-content:center;">
-{% for plan in planes %}
-<div style="border:1px solid #ccc; padding:1.5rem; max-width:350px; {% if plan.destacado %}border-color:#D4AF37; border-width:2px;{% endif %}">
-    {% if plan.destacado %}<span style="color:#D4AF37; font-weight:bold;">★ Recomendado</span>{% endif %}
-    <h2>{{ plan.nombre }}</h2>
-    <p>{{ plan.descripcion_corta }}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+            {% for plan in planes %}
+            <div class="card p-8 relative flex flex-col {% if plan.destacado %}ring-2 ring-gold{% endif %}">
+                {% if plan.destacado %}
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span class="bg-gold text-dark text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">Recomendado</span>
+                </div>
+                {% endif %}
 
-    <p style="font-size:2rem; font-weight:bold;">{{ plan.precio_mensual }} €<small>/mes</small></p>
-    {% if plan.precio_anual %}
-    <p>{{ plan.precio_anual }} €/año</p>
-    {% endif %}
+                <h2 class="font-heading text-2xl font-bold text-dark mb-2">{{ plan.nombre }}</h2>
+                <p class="text-gray-500 text-sm mb-6">{{ plan.descripcion_corta }}</p>
 
-    <ul>
-    {% for caract in plan.caracteristicas.all %}
-        <li>
-            {% if caract.incluido %}✓{% else %}✗{% endif %}
-            {{ caract.texto }}
-        </li>
-    {% endfor %}
-    </ul>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-dark">{{ plan.precio_mensual }}€</span>
+                    <span class="text-gray-400 text-sm">/mes</span>
+                    {% if plan.precio_anual %}
+                    <p class="text-sm text-gold font-medium mt-1">{{ plan.precio_anual }}€/año — ahorra pagando anual</p>
+                    {% endif %}
+                </div>
 
-    {% if plan.contenido %}
-    <details>
-        <summary>Más información</summary>
-        <div>{{ plan.contenido|safe }}</div>
-    </details>
-    {% endif %}
-</div>
-{% empty %}
-<p>No hay planes disponibles en este momento.</p>
-{% endfor %}
-</div>
+                <ul class="space-y-3 mb-8 flex-1">
+                    {% for caract in plan.caracteristicas.all %}
+                    <li class="flex items-start gap-2 text-sm">
+                        {% if caract.incluido %}
+                        <svg class="w-5 h-5 text-green-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>{{ caract.texto }}</span>
+                        {% else %}
+                        <svg class="w-5 h-5 text-gray-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                        <span class="text-gray-400 line-through">{{ caract.texto }}</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                {% if plan.destacado %}
+                <a href="{% url 'contacto:contacto' %}" class="btn-gold text-center w-full">Contactar</a>
+                {% else %}
+                <a href="{% url 'contacto:contacto' %}" class="btn-outline text-center w-full">Contactar</a>
+                {% endif %}
+
+                {% if plan.contenido %}
+                <details class="mt-6">
+                    <summary class="text-sm text-gold cursor-pointer font-medium hover:text-gold-dark transition-colors">
+                        Más información
+                    </summary>
+                    <div class="prose mt-3 text-sm">{{ plan.contenido|safe }}</div>
+                </details>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-16">
+                <p class="text-gray-400 text-lg">No hay planes disponibles en este momento.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-card">
+    <div class="container-narrow text-center">
+        <h2 class="font-heading text-3xl font-bold mb-4">¿Necesitas un plan personalizado?</h2>
+        <p class="text-gray-500 mb-8">Contacta con nosotros y te prepararemos una propuesta a medida.</p>
+        <a href="{% url 'contacto:contacto' %}" class="btn-gold">Contactar</a>
+    </div>
+</section>
 {% endblock %}

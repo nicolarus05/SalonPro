@@ -4,7 +4,7 @@ from django.db import models
 
 class CustomUser(AbstractUser):
     """
-    Usuario personalizado de SalonFlow.
+    Usuario personalizado de Salon Hair Studio.
     Extiende AbstractUser añadiendo los campos de consentimiento RGPD.
     En esta fase MVP, el registro crea un lead caliente en la base de datos.
     """

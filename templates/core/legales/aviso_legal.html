@@ -1,9 +1,15 @@
 {% extends "base.html" %}
 {% load core_tags %}
 
-{% block title %}Aviso Legal — SalonFlow{% endblock %}
+{% block title %}Aviso Legal — Salon Hair Studio{% endblock %}
 
 {% block content %}
-<h1>Aviso Legal</h1>
-<div>{% get_bloque_texto 'aviso_legal_contenido' %}</div>
+<section class="section-padding">
+    <div class="container-narrow">
+        <h1 class="font-heading text-3xl md:text-4xl font-bold text-dark mb-8">Aviso Legal</h1>
+        <div class="prose max-w-none">
+            {% get_bloque_texto 'aviso_legal_contenido' %}
+        </div>
+    </div>
+</section>
 {% endblock %}
