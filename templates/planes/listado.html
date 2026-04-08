@@ -3,80 +3,303 @@
 {% block title %}Planes y Precios — Salon Hair Studio{% endblock %}
 
 {% block content %}
-<section class="section-padding">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <h1 class="font-heading text-4xl md:text-5xl font-bold text-dark mb-4">Planes y Precios</h1>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto">Elige el plan que mejor se adapte a las necesidades de tu salón.</p>
+
+{# ─── HERO ─── #}
+<section class="bg-dark text-white border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
+        <span class="inline-block text-gold text-xs font-semibold uppercase tracking-widest mb-3">Precios transparentes</span>
+        <h1 class="font-heading text-3xl md:text-4xl font-bold mb-4 leading-tight">
+            Sin comisiones. Sin sorpresas.
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg max-w-xl mx-auto mb-6">
+            Un precio fijo mensual y todas las herramientas que tu salón necesita. Sin letra pequeña y sin pagar por cada cita.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-5 text-sm text-gray-400">
+            <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                48h de prueba gratuita
+            </span>
+            <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Sin tarjeta de crédito
+            </span>
+            <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Cancela cuando quieras
+            </span>
         </div>
+    </div>
+</section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-            {% for plan in planes %}
-            <div class="card p-8 relative flex flex-col {% if plan.destacado %}ring-2 ring-gold{% endif %}">
-                {% if plan.destacado %}
-                <div class="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span class="bg-gold text-dark text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">Recomendado</span>
+{# ─── TOGGLE MENSUAL / ANUAL ─── #}
+<div class="pt-12 pb-0 bg-bg flex items-center justify-center gap-4">
+    <span id="label-mensual" class="text-sm font-semibold text-dark">Mensual</span>
+    <button id="billing-toggle" role="switch" aria-checked="false"
+        class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
+        onclick="toggleBilling()">
+        <span id="toggle-knob" class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-1"></span>
+    </button>
+    <span id="label-anual" class="text-sm font-medium text-gray-400">
+        Anual <span class="text-gold font-semibold">(2 meses gratis)</span>
+    </span>
+</div>
+
+{# ─── TARJETAS DE PLANES ─── #}
+<section class="section-padding bg-bg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+
+            {# ── PLAN BÁSICO ── #}
+            <div class="flex flex-col rounded-2xl p-6 bg-white border border-gray-100 shadow-md hover:-translate-y-1 transition-transform">
+                <div class="mb-4">
+                    <h2 class="font-heading text-xl font-bold text-dark mb-1">Básico</h2>
+                    <p class="text-sm text-gray-400">Para autónomos y salones unipersonales.</p>
                 </div>
-                {% endif %}
-
-                <h2 class="font-heading text-2xl font-bold text-dark mb-2">{{ plan.nombre }}</h2>
-                <p class="text-gray-500 text-sm mb-6">{{ plan.descripcion_corta }}</p>
-
-                <div class="mb-6">
-                    <span class="text-4xl font-bold text-dark">{{ plan.precio_mensual }}€</span>
-                    <span class="text-gray-400 text-sm">/mes</span>
-                    {% if plan.precio_anual %}
-                    <p class="text-sm text-gold font-medium mt-1">{{ plan.precio_anual }}€/año — ahorra pagando anual</p>
-                    {% endif %}
+                <div class="mb-5">
+                    <div class="precio-mensual">
+                        <span class="text-4xl font-bold text-dark">9,99€</span>
+                        <span class="text-sm text-gray-400">/mes</span>
+                    </div>
+                    <div class="precio-anual hidden">
+                        <span class="text-4xl font-bold text-dark">99,99€</span>
+                        <span class="text-sm text-gray-400">/año</span>
+                        <p class="text-sm text-gold font-semibold mt-1">Equivale a 2 meses gratis</p>
+                    </div>
                 </div>
-
-                <ul class="space-y-3 mb-8 flex-1">
-                    {% for caract in plan.caracteristicas.all %}
-                    <li class="flex items-start gap-2 text-sm">
-                        {% if caract.incluido %}
-                        <svg class="w-5 h-5 text-green-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span>{{ caract.texto }}</span>
-                        {% else %}
-                        <svg class="w-5 h-5 text-gray-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                        <span class="text-gray-400 line-through">{{ caract.texto }}</span>
-                        {% endif %}
-                    </li>
-                    {% endfor %}
+                <a href="{% url 'usuarios:registro' %}" class="w-full mb-5 py-2.5 text-center rounded-lg border-2 border-gray-200 font-semibold text-sm text-dark hover:border-gold hover:text-gold transition-colors block">
+                    Empezar gratis 48h
+                </a>
+                <div class="border-t border-gray-100 mb-4"></div>
+                <ul class="space-y-3 flex-1 text-sm">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">1 empleado</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Gestión de citas y agenda</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Ficha de clientes con historial</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Cobros y caja diaria</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Notificaciones de cita por email</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gray-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="text-gray-400 line-through">Facturación por empleado</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gray-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="text-gray-400 line-through">Módulo de bonos</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gray-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span class="text-gray-400 line-through">Estadísticas avanzadas</span></li>
                 </ul>
-
-                {% if plan.destacado %}
-                <a href="{% url 'contacto:contacto' %}" class="btn-gold text-center w-full">Contactar</a>
-                {% else %}
-                <a href="{% url 'contacto:contacto' %}" class="btn-outline text-center w-full">Contactar</a>
-                {% endif %}
-
-                {% if plan.contenido %}
-                <details class="mt-6">
-                    <summary class="text-sm text-gold cursor-pointer font-medium hover:text-gold-dark transition-colors">
-                        Más información
-                    </summary>
-                    <div class="prose mt-3 text-sm">{{ plan.contenido|safe }}</div>
-                </details>
-                {% endif %}
             </div>
-            {% empty %}
-            <div class="col-span-full text-center py-16">
-                <p class="text-gray-400 text-lg">No hay planes disponibles en este momento.</p>
+
+            {# ── PLAN PROFESIONAL (Destacado) ── #}
+            <div class="relative flex flex-col rounded-2xl p-6 bg-dark text-white shadow-2xl shadow-black/30 ring-2 ring-gold hover:-translate-y-1 transition-transform md:scale-105">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
+                    <span class="bg-gold text-dark text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg whitespace-nowrap">⭐ Más popular</span>
+                </div>
+                <div class="mb-4 mt-4">
+                    <h2 class="font-heading text-xl font-bold text-white mb-1">Profesional</h2>
+                    <p class="text-sm text-gray-300">Para salones con equipo de hasta 5 personas.</p>
+                </div>
+                <div class="mb-5">
+                    <div class="precio-mensual">
+                        <span class="text-4xl font-bold text-white">24,99€</span>
+                        <span class="text-sm text-gray-300">/mes</span>
+                    </div>
+                    <div class="precio-anual hidden">
+                        <span class="text-4xl font-bold text-white">249,99€</span>
+                        <span class="text-sm text-gray-300">/año</span>
+                        <p class="text-sm text-gold font-semibold mt-1">Equivale a 2 meses gratis</p>
+                    </div>
+                </div>
+                <a href="{% url 'usuarios:registro' %}" class="btn-gold text-center w-full mb-5 py-2.5 text-sm font-semibold">
+                    Empezar gratis 48h →
+                </a>
+                <div class="border-t border-white/10 mb-4"></div>
+                <ul class="space-y-3 flex-1 text-sm">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-200">Hasta 5 empleados</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-200">Todo lo del plan Básico</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-200">Facturación por empleado y comisiones</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-200">Módulo completo de bonos</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-200">Módulo de deudas</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-200">Estadísticas y dashboard completo</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-200">Registro de asistencia del equipo</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-200">Soporte prioritario por email</span></li>
+                </ul>
             </div>
-            {% endfor %}
+
+            {# ── PLAN PREMIUM ── #}
+            <div class="flex flex-col rounded-2xl p-6 bg-white border border-gray-100 shadow-md hover:-translate-y-1 transition-transform">
+                <div class="mb-4">
+                    <h2 class="font-heading text-xl font-bold text-dark mb-1">Premium</h2>
+                    <p class="text-sm text-gray-400">Para salones grandes con empleados ilimitados.</p>
+                </div>
+                <div class="mb-5">
+                    <div class="precio-mensual">
+                        <span class="text-4xl font-bold text-dark">49,99€</span>
+                        <span class="text-sm text-gray-400">/mes</span>
+                    </div>
+                    <div class="precio-anual hidden">
+                        <span class="text-4xl font-bold text-dark">499,99€</span>
+                        <span class="text-sm text-gray-400">/año</span>
+                        <p class="text-sm text-gold font-semibold mt-1">Equivale a 2 meses gratis</p>
+                    </div>
+                </div>
+                <a href="{% url 'usuarios:registro' %}" class="w-full mb-5 py-2.5 text-center rounded-lg border-2 border-gray-200 font-semibold text-sm text-dark hover:border-gold hover:text-gold transition-colors block">
+                    Empezar gratis 48h
+                </a>
+                <div class="border-t border-gray-100 mb-4"></div>
+                <ul class="space-y-3 flex-1 text-sm">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Empleados ilimitados</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Todo lo del plan Profesional</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Facturación mensual histórica</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Gestión multi-sede</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Exportación avanzada de todos los módulos</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Backups automáticos</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Soporte directo por videollamada</span></li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gray-600">Acceso anticipado a novedades</span></li>
+                </ul>
+            </div>
+
         </div>
     </div>
 </section>
 
+{# ─── TABLA COMPARATIVA VS COMPETIDORES ─── #}
 <section class="section-padding bg-card">
-    <div class="container-narrow text-center">
-        <h2 class="font-heading text-3xl font-bold mb-4">¿Necesitas un plan personalizado?</h2>
-        <p class="text-gray-500 mb-8">Contacta con nosotros y te prepararemos una propuesta a medida.</p>
-        <a href="{% url 'contacto:contacto' %}" class="btn-gold">Contactar</a>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Compara antes de decidir</span>
+            <h2 class="font-heading text-3xl md:text-4xl font-bold text-dark">¿Por qué SHS y no otra herramienta?</h2>
+        </div>
+        <div class="overflow-x-auto rounded-2xl shadow-md">
+            <table class="w-full text-sm border-collapse bg-white">
+                <thead>
+                    <tr class="bg-dark text-white">
+                        <th class="text-left px-6 py-4 font-semibold rounded-tl-2xl">Característica</th>
+                        <th class="px-6 py-4 font-bold text-gold text-center">SHS</th>
+                        <th class="px-6 py-4 font-semibold text-gray-300 text-center">Booksy</th>
+                        <th class="px-6 py-4 font-semibold text-gray-300 text-center rounded-tr-2xl">Fresha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-100">
+                        <td class="px-6 py-4 text-gray-700 font-medium">Precio base</td>
+                        <td class="px-6 py-4 text-center font-bold text-dark">Desde 9,99€/mes</td>
+                        <td class="px-6 py-4 text-center text-gray-500">34,99€/mes</td>
+                        <td class="px-6 py-4 text-center text-gray-500">Gratis*</td>
+                    </tr>
+                    <tr class="border-b border-gray-100 bg-gray-50/50">
+                        <td class="px-6 py-4 text-gray-700 font-medium">Comisión por reserva</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="text-green-600 font-bold text-xs bg-green-50 px-2 py-1 rounded-full">0%</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </td>
+                        <td class="px-6 py-4 text-center text-red-400 font-semibold text-xs">Hasta 25%</td>
+                    </tr>
+                    <tr class="border-b border-gray-100">
+                        <td class="px-6 py-4 text-gray-700 font-medium">Facturación por empleado</td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-gold mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></td>
+                    </tr>
+                    <tr class="border-b border-gray-100 bg-gray-50/50">
+                        <td class="px-6 py-4 text-gray-700 font-medium">Módulo de bonos y deudas</td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-gold mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></td>
+                    </tr>
+                    <tr class="border-b border-gray-100">
+                        <td class="px-6 py-4 text-gray-700 font-medium">Control de asistencia</td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-gold mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 text-gray-700 font-medium">Soporte directo con el creador</td>
+                        <td class="px-6 py-4 text-center"><svg class="w-5 h-5 text-gold mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></td>
+                        <td class="px-6 py-4 text-center text-gray-400 text-xs">Solo email</td>
+                        <td class="px-6 py-4 text-center text-gray-400 text-xs">Solo email</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-xs text-gray-400 mt-4 text-center">* Fresha es gratuito pero cobra hasta un 25% de comisión en cada reserva online gestionada a través de su plataforma.</p>
     </div>
 </section>
+
+{# ─── FAQ DE PRECIOS ─── #}
+<section class="section-padding bg-bg">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="font-heading text-3xl font-bold text-dark">Preguntas frecuentes sobre precios</h2>
+        </div>
+        <div class="space-y-4">
+            <details class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 group">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-dark list-none">
+                    ¿La prueba de 48h requiere tarjeta de crédito?
+                    <svg class="w-5 h-5 text-gold transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <p class="mt-4 text-gray-500 leading-relaxed">No. Puedes activar tu prueba gratuita de 48 horas sin introducir ningún dato de pago. Solo necesitas registrarte con tu nombre y tu email.</p>
+            </details>
+            <details class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 group">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-dark list-none">
+                    ¿Puedo cambiar de plan en cualquier momento?
+                    <svg class="w-5 h-5 text-gold transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <p class="mt-4 text-gray-500 leading-relaxed">Sí. Si tu salón crece y necesitas más empleados o más funcionalidades, puedes subir de plan cuando quieras. El cambio es inmediato y solo pagas la diferencia proporcional del mes en curso.</p>
+            </details>
+            <details class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 group">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-dark list-none">
+                    ¿Hay algún coste oculto o comisión por cita?
+                    <svg class="w-5 h-5 text-gold transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <p class="mt-4 text-gray-500 leading-relaxed">Ninguno. A diferencia de otras plataformas, SHS no cobra comisiones por cita, por transacción ni por cliente nuevo. El precio que ves es el precio que pagas, siempre.</p>
+            </details>
+            <details class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 group">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-dark list-none">
+                    ¿Qué pasa con mis datos si cancelo?
+                    <svg class="w-5 h-5 text-gold transition-transform group-open:rotate-180 shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <p class="mt-4 text-gray-500 leading-relaxed">Tus datos son tuyos. Si decides cancelar tu suscripción, tienes 30 días para exportar toda la información de tus clientes, citas y facturas antes de que la cuenta se elimine definitivamente.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+{# ─── PLAN PERSONALIZADO ─── #}
+<section class="section-padding bg-dark text-white text-center">
+    <div class="max-w-3xl mx-auto px-4">
+        <h2 class="font-heading text-3xl font-bold mb-4">¿Tienes más de una sede o necesidades especiales?</h2>
+        <p class="text-gray-300 mb-8 text-lg">Cuéntanos cómo es tu negocio y te preparamos una propuesta a medida sin compromiso.</p>
+        <a href="{% url 'contacto:contacto' %}" class="btn-gold text-lg px-10 py-3">Hablar con el equipo</a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let isAnual = false;
+    function toggleBilling() {
+        isAnual = !isAnual;
+        const toggle = document.getElementById('billing-toggle');
+        const knob = document.getElementById('toggle-knob');
+        const labelMensual = document.getElementById('label-mensual');
+        const labelAnual = document.getElementById('label-anual');
+
+        if (isAnual) {
+            toggle.setAttribute('aria-checked', 'true');
+            toggle.classList.replace('bg-gray-200', 'bg-gold');
+            knob.classList.replace('translate-x-1', 'translate-x-6');
+            labelMensual.classList.replace('font-semibold', 'font-medium');
+            labelMensual.classList.replace('text-dark', 'text-gray-400');
+            labelAnual.classList.replace('font-medium', 'font-semibold');
+            labelAnual.classList.replace('text-gray-400', 'text-dark');
+        } else {
+            toggle.setAttribute('aria-checked', 'false');
+            toggle.classList.replace('bg-gold', 'bg-gray-200');
+            knob.classList.replace('translate-x-6', 'translate-x-1');
+            labelMensual.classList.replace('font-medium', 'font-semibold');
+            labelMensual.classList.replace('text-gray-400', 'text-dark');
+            labelAnual.classList.replace('font-semibold', 'font-medium');
+            labelAnual.classList.replace('text-dark', 'text-gray-400');
+        }
+
+        document.querySelectorAll('.precio-mensual').forEach(el => el.classList.toggle('hidden', isAnual));
+        document.querySelectorAll('.precio-anual').forEach(el => el.classList.toggle('hidden', !isAnual));
+    }
+</script>
 {% endblock %}

@@ -4,51 +4,104 @@
 {% block title %}Características — Salon Hair Studio{% endblock %}
 
 {% block content %}
-<section class="section-padding">
-    <div class="container-narrow">
-        <div class="text-center mb-16">
-            <h1 class="font-heading text-4xl md:text-5xl font-bold text-dark mb-4">Características de Salon Hair Studio</h1>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto">Todo lo que necesitas para gestionar tu salón de belleza en una sola plataforma.</p>
-        </div>
-        <div class="prose max-w-none">
-            {% get_bloque_texto 'caracteristicas_contenido' %}
+{# ─── HERO DE CARACTERÍSTICAS ─── #}
+<section class="section-padding bg-dark text-white border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
+        <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Descubre el software</span>
+        <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            Todo el control de tu salón.<br>Ninguna complicación.
+        </h1>
+        <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
+            Descubre por qué Salon Hair Studio es la herramienta definitiva para digitalizar tu peluquería o centro de estética sin dolores de cabeza.
+        </p>
+    </div>
+</section>
+
+{# ─── FUNCIONALIDAD 1 (Texto Izq / Imagen Der) ─── #}
+<section class="section-padding bg-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-6">
+                    <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-dark mb-4">Agenda visual sin huecos en blanco</h2>
+                <p class="text-gray-500 text-lg leading-relaxed mb-6">
+                    Se acabaron los tachones en el cuaderno de papel y los clientes que se olvidan de venir. Gestiona los turnos de todo tu equipo de un solo vistazo.
+                </p>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Arrastra y suelta citas fácilmente.</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Envía recordatorios automáticos al cliente.</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Bloquea tiempos de descanso o vacaciones por profesional.</li>
+                </ul>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-100">
+                <img src="https://placehold.co/800x600/FAFAFA/D4AF37?text=Captura+Agenda" alt="Agenda de Salon Hair Studio" class="w-full h-auto">
+            </div>
         </div>
     </div>
 </section>
 
+{# ─── FUNCIONALIDAD 2 (Imagen Izq / Texto Der) ─── #}
 <section class="section-padding bg-card">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="card p-8">
-                <div class="text-3xl mb-4">📅</div>
-                <h3 class="font-heading text-xl font-bold mb-2">Agenda inteligente</h3>
-                <p class="text-gray-500">Gestiona citas, recordatorios y disponibilidad de tu equipo desde un solo lugar.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-100 order-2 lg:order-1">
+                <img src="https://placehold.co/800x600/FAFAFA/D4AF37?text=Captura+Facturacion" alt="Facturación de Salon Hair Studio" class="w-full h-auto">
             </div>
-            <div class="card p-8">
-                <div class="text-3xl mb-4">💳</div>
-                <h3 class="font-heading text-xl font-bold mb-2">Facturación integrada</h3>
-                <p class="text-gray-500">Genera facturas, controla cobros y lleva las cuentas de tu salón al día.</p>
-            </div>
-            <div class="card p-8">
-                <div class="text-3xl mb-4">📊</div>
-                <h3 class="font-heading text-xl font-bold mb-2">Estadísticas en tiempo real</h3>
-                <p class="text-gray-500">Visualiza ingresos, servicios más solicitados y rendimiento del equipo.</p>
-            </div>
-            <div class="card p-8">
-                <div class="text-3xl mb-4">👥</div>
-                <h3 class="font-heading text-xl font-bold mb-2">Gestión de clientes</h3>
-                <p class="text-gray-500">Fichas con historial de servicios, preferencias y comunicaciones.</p>
+            <div class="order-1 lg:order-2">
+                <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-6">
+                    <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-dark mb-4">Cuentas claras y facturación por empleado</h2>
+                <p class="text-gray-500 text-lg leading-relaxed mb-6">
+                    Cobrar a un cliente debería ser cuestión de un clic. Convierte una cita terminada en un ticket al instante y deja que el software calcule quién hizo qué.
+                </p>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Separa las comisiones de los empleados sin usar la calculadora.</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Genera tickets de caja y facturas simplificadas.</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Cierre de caja diario exacto y sin descuadres.</li>
+                </ul>
             </div>
         </div>
     </div>
 </section>
 
-<section class="section-padding">
-    <div class="container-narrow text-center">
-        <h2 class="font-heading text-3xl font-bold mb-6">¿Listo para probarlo?</h2>
+{# ─── FUNCIONALIDAD 3 (Texto Izq / Imagen Der) ─── #}
+<section class="section-padding bg-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <div class="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-6">
+                    <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </div>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-dark mb-4">El historial perfecto de cada cliente</h2>
+                <p class="text-gray-500 text-lg leading-relaxed mb-6">
+                    ¿Recuerdas qué mezcla de tinte le pusiste a Marta hace tres meses? No confíes en tu memoria. Fideliza a tus clientes con un servicio ultra-personalizado.
+                </p>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Guarda notas, fórmulas de color y alergias en su ficha.</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Consulta el historial de visitas y compras de un vistazo.</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Conoce al instante el gasto medio de tus clientes más fieles.</li>
+                </ul>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-100">
+                <img src="https://placehold.co/800x600/FAFAFA/D4AF37?text=Captura+Clientes" alt="Ficha de clientes de Salon Hair Studio" class="w-full h-auto">
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ─── CTA FINAL ─── #}
+<section class="section-padding bg-dark text-white text-center">
+    <div class="max-w-3xl mx-auto px-4">
+        <h2 class="font-heading text-3xl md:text-4xl font-bold mb-6">Da el salto digital hoy mismo</h2>
+        <p class="text-gray-300 text-lg mb-10">
+            Únete a los salones que ya han dejado atrás el papel y han recuperado su tiempo libre. Empieza tu prueba gratuita ahora.
+        </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="{% url 'core:demo' %}" class="btn-gold">Ver Demo</a>
-            <a href="{% url 'planes:listado' %}" class="btn-outline">Ver Planes</a>
+            <a href="{% url 'core:demo' %}" class="btn-gold text-lg px-8 py-3">Ver Demo Gratis</a>
+            <a href="{% url 'planes:listado' %}" class="btn-outline !border-white !text-white hover:!bg-white hover:!text-dark text-lg px-8 py-3">Comparar Planes</a>
         </div>
     </div>
 </section>

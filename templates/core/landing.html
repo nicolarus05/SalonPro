@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load core_tags %}
+{% load core_tags static %}
 
 {% block title %}Salon Hair Studio — Software de gestión para salones de belleza{% endblock %}
 
@@ -20,6 +20,20 @@
             <a href="{% url 'planes:listado' %}" class="btn-gold text-lg">Ver Planes</a>
             <a href="{% url 'core:demo' %}" class="btn-outline !border-white !text-white hover:!bg-white hover:!text-dark text-lg">Ver Demo</a>
         </div>
+    </div>
+</section>
+
+{# ─── PROBLEMA ─── #}
+<section class="section-padding bg-dark text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">¿Te suena familiar?</span>
+        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
+            ¿Sigues perdiendo horas haciendo números a mano?
+        </h2>
+        <p class="text-gray-300 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto mb-10">
+            Gestionar un salón no debería significar llevarte el trabajo a casa. Olvídate de los cuadernos de citas con tachones, de calcular comisiones con calculadora y de no saber cuánto ha facturado cada empleado a final de mes.
+        </p>
+        <a href="{% url 'core:caracteristicas' %}" class="btn-gold text-lg">Descubre cómo SHS lo soluciona</a>
     </div>
 </section>
 
@@ -55,6 +69,89 @@
                 </div>
                 <h3 class="font-heading text-xl font-bold mb-2">Base de Clientes</h3>
                 <p class="text-gray-500">Ficha detallada de cada cliente con historial de servicios.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ─── FUNCIONALIDADES A FONDO ─── #}
+<section class="section-padding bg-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-4">Todo en uno</span>
+            <h2 class="font-heading text-3xl md:text-4xl font-bold text-dark">
+                Todo el control de tu salón, en una sola pantalla
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {# Imagen del software #}
+            <div class="rounded-2xl overflow-hidden shadow-2xl">
+                <img src="https://placehold.co/960x600/1F2937/D4AF37?text=Salon+Hair+Studio" alt="Panel de control de Salon Hair Studio" class="w-full h-auto">
+            </div>
+            {# Checkmarks #}
+            <div class="space-y-8">
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-xl font-bold text-dark mb-1">Facturación por empleado</h3>
+                        <p class="text-gray-500 leading-relaxed">Separa automáticamente los ingresos de cada profesional y calcula sus comisiones al instante.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-xl font-bold text-dark mb-1">Historial clínico del cliente</h3>
+                        <p class="text-gray-500 leading-relaxed">Guarda fórmulas de color, alergias y servicios anteriores. Sorprende a tus clientes recordando qué se hicieron la última vez.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-xl font-bold text-dark mb-1">Sin instalaciones complicadas</h3>
+                        <p class="text-gray-500 leading-relaxed">Funciona en tu ordenador, tablet o móvil. Solo necesitas internet.</p>
+                    </div>
+                </div>
+                <div class="pt-4">
+                    <a href="{% url 'core:demo' %}" class="btn-gold">Ver la demo completa</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ─── HISTORIA / AUTORIDAD ─── #}
+<section class="section-padding bg-bg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="card p-10 md:p-14 text-center relative">
+            {# Comilla decorativa #}
+            <span class="absolute top-6 left-8 text-gold/20 font-heading text-9xl leading-none select-none">"</span>
+            <span class="inline-block text-gold text-sm font-semibold uppercase tracking-widest mb-6">Nuestra historia</span>
+            <h2 class="font-heading text-2xl md:text-3xl font-bold text-dark mb-8 leading-snug">
+                Creado desde dentro de una peluquería,<br class="hidden md:block"> no desde una oficina.
+            </h2>
+            <p class="text-gray-500 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+                SHS no nació como un experimento de Silicon Valley. Nació porque mi madre es peluquera. Veía cómo pagaba programas carísimos, llenos de botones que nunca usaba y que le complicaban la vida en vez de ayudarla. Creé este software para que dueños de salones reales tengan exactamente lo que necesitan: control, rapidez y simplicidad.
+            </p>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-12 h-12 rounded-full overflow-hidden bg-gold/10 flex items-center justify-center">
+                    <img src="{% static 'img/logo.png' %}" alt="Nicolás" class="w-12 h-12 rounded-full object-cover">
+                </div>
+                <div class="text-left">
+                    <p class="font-bold text-dark">Nicolás</p>
+                    <p class="text-sm text-gray-400">Fundador de Salon Hair Studio</p>
+                </div>
             </div>
         </div>
     </div>

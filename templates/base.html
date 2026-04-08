@@ -5,12 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Salon Hair Studio{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}Salon Hair Studio — Software de gestión para salones de belleza{% endblock %}">
-
+    <meta name="description" content="{% block meta_description %}Salon Hair Studio — Software de gestión para peluquerías y centros de estética{% endblock %}">
+    <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
     {% if ga4_id %}
-    <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_id }}"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -25,60 +24,137 @@
 <body class="flex flex-col min-h-screen bg-bg text-text">
 
     {# ─── HEADER ─── #}
-    <header class="bg-dark sticky top-0 z-50 shadow-lg">
+    <header class="bg-dark sticky top-0 z-50 shadow-lg border-b border-gold/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                {# Logo #}
-                <a href="{% url 'core:landing' %}" class="flex items-center gap-2 text-white font-heading text-xl font-bold tracking-wide hover:text-gold transition-colors">
-                    ✂️ Salon Hair Studio
+            <div class="flex items-center justify-between h-[68px]">
+
+                {# ── Logo + Nombre ── #}
+                <a href="{% url 'core:landing' %}" class="flex items-center gap-3 hover:opacity-80 transition-opacity flex-shrink-0">
+                    <img src="{% static 'img/logo.png' %}" alt="Salon Hair Studio" class="h-9 w-9 rounded-full object-cover">
+                    <span class="font-heading font-bold text-white text-base hidden sm:block tracking-tight">
+                        Salon <span class="text-gold">Hair Studio</span>
+                    </span>
                 </a>
 
-                {# Hamburger mobile #}
-                <button id="menu-toggle" class="md:hidden text-white focus:outline-none" aria-label="Abrir menú">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {# ── Hamburger mobile ── #}
+                <button id="menu-toggle" class="md:hidden text-white focus:outline-none p-2 rounded-lg hover:bg-gray-800 transition-colors" aria-label="Abrir menú" aria-expanded="false">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
 
-                {# Nav Desktop #}
-                <nav class="hidden md:flex items-center gap-1">
-                    <a href="{% url 'core:caracteristicas' %}" class="px-3 py-2 text-sm text-gray-300 hover:text-gold transition-colors">Características</a>
-                    <a href="{% url 'planes:listado' %}" class="px-3 py-2 text-sm text-gray-300 hover:text-gold transition-colors">Planes</a>
-                    <a href="{% url 'core:demo' %}" class="px-3 py-2 text-sm text-gray-300 hover:text-gold transition-colors">Demo</a>
-                    <a href="{% url 'blog:listado' %}" class="px-3 py-2 text-sm text-gray-300 hover:text-gold transition-colors">Blog</a>
-                    <a href="{% url 'contacto:contacto' %}" class="px-3 py-2 text-sm text-gray-300 hover:text-gold transition-colors">Contacto</a>
-                    <a href="{% url 'buscador:buscar' %}" class="px-3 py-2 text-sm text-gray-300 hover:text-gold transition-colors" aria-label="Buscar">
-                        <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                {# ── Nav Desktop ── #}
+                <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+                    {% with request.resolver_match.url_name as url_name %}
+                    {% with request.resolver_match.app_name as app_name %}
+
+                    <a href="{% url 'core:caracteristicas' %}"
+                       class="relative px-3 py-2 text-sm transition-colors rounded-md hover:bg-white/5
+                       {% if app_name == 'core' and url_name == 'caracteristicas' %}text-gold font-semibold after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-gold after:rounded-full{% else %}text-gray-300 hover:text-gold{% endif %}">
+                        Características
                     </a>
-                    <span class="w-px h-6 bg-gray-600 mx-2"></span>
+                    <a href="{% url 'planes:listado' %}"
+                       class="relative px-3 py-2 text-sm transition-colors rounded-md hover:bg-white/5
+                       {% if app_name == 'planes' %}text-gold font-semibold after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-gold after:rounded-full{% else %}text-gray-300 hover:text-gold{% endif %}">
+                        Planes
+                    </a>
+                    <a href="{% url 'core:demo' %}"
+                       class="relative px-3 py-2 text-sm transition-colors rounded-md hover:bg-white/5
+                       {% if app_name == 'core' and url_name == 'demo' %}text-gold font-semibold after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-gold after:rounded-full{% else %}text-gray-300 hover:text-gold{% endif %}">
+                        Demo
+                    </a>
+                    <a href="{% url 'blog:listado' %}"
+                       class="relative px-3 py-2 text-sm transition-colors rounded-md hover:bg-white/5
+                       {% if app_name == 'blog' %}text-gold font-semibold after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-gold after:rounded-full{% else %}text-gray-300 hover:text-gold{% endif %}">
+                        Blog
+                    </a>
+                    <a href="{% url 'core:sobre_nosotros' %}"
+                       class="relative px-3 py-2 text-sm transition-colors rounded-md hover:bg-white/5
+                       {% if app_name == 'core' and url_name == 'sobre_nosotros' %}text-gold font-semibold after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-gold after:rounded-full{% else %}text-gray-300 hover:text-gold{% endif %}">
+                        Nosotros
+                    </a>
+                    <a href="{% url 'contacto:contacto' %}"
+                       class="relative px-3 py-2 text-sm transition-colors rounded-md hover:bg-white/5
+                       {% if app_name == 'contacto' %}text-gold font-semibold after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-gold after:rounded-full{% else %}text-gray-300 hover:text-gold{% endif %}">
+                        Contacto
+                    </a>
+
+                    {# Buscador #}
+                    <a href="{% url 'buscador:buscar' %}"
+                       class="p-2 rounded-md transition-colors {% if app_name == 'buscador' %}text-gold{% else %}text-gray-300 hover:text-gold{% endif %}"
+                       aria-label="Buscar">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </a>
+
+                    <span class="w-px h-6 bg-gray-600 mx-1" aria-hidden="true"></span>
+
                     {% if user.is_authenticated %}
                         <a href="{% url 'usuarios:perfil' %}" class="px-3 py-2 text-sm text-gray-300 hover:text-gold transition-colors">Mi Perfil</a>
-                        <a href="{% url 'usuarios:logout' %}" class="btn-outline !py-1.5 !px-4 !text-sm !border">Salir</a>
+                        <a href="{% url 'usuarios:logout' %}" class="btn-outline !py-1.5 !px-4 !text-sm">Salir</a>
                     {% else %}
                         <a href="{% url 'usuarios:login' %}" class="px-3 py-2 text-sm text-gray-300 hover:text-gold transition-colors">Iniciar Sesión</a>
-                        <a href="{% url 'usuarios:registro' %}" class="btn-gold !py-1.5 !px-4 !text-sm">Registro</a>
+                        <a href="{% url 'usuarios:registro' %}" class="btn-gold !py-1.5 !px-4 !text-sm">Prueba gratis</a>
                     {% endif %}
+
+                    {% endwith %}
+                    {% endwith %}
                 </nav>
             </div>
         </div>
 
-        {# Nav Mobile #}
-        <nav id="mobile-menu" class="hidden md:hidden border-t border-gray-700">
-            <div class="px-4 py-3 space-y-1">
-                <a href="{% url 'core:caracteristicas' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">Características</a>
-                <a href="{% url 'planes:listado' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">Planes</a>
-                <a href="{% url 'core:demo' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">Demo</a>
-                <a href="{% url 'blog:listado' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">Blog</a>
-                <a href="{% url 'contacto:contacto' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">Contacto</a>
-                <a href="{% url 'buscador:buscar' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">🔍 Buscar</a>
-                <div class="border-t border-gray-700 pt-2 mt-2">
+        {# ── Nav Mobile ── #}
+        <nav id="mobile-menu" class="hidden md:hidden border-t border-gray-700" aria-label="Navegación móvil">
+            <div class="px-4 py-3 space-y-0.5">
+                <a href="{% url 'core:caracteristicas' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    Características
+                </a>
+                <a href="{% url 'planes:listado' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                    Planes
+                </a>
+                <a href="{% url 'core:demo' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Demo
+                </a>
+                <a href="{% url 'blog:listado' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                    Blog
+                </a>
+                <a href="{% url 'core:sobre_nosotros' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    Sobre Nosotros
+                </a>
+                <a href="{% url 'contacto:contacto' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    Contacto
+                </a>
+                <a href="{% url 'buscador:buscar' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    Buscar
+                </a>
+
+                <div class="border-t border-gray-700 pt-3 mt-3 space-y-2">
                     {% if user.is_authenticated %}
-                        <a href="{% url 'usuarios:perfil' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">Mi Perfil</a>
-                        <a href="{% url 'usuarios:logout' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">Salir</a>
+                        <a href="{% url 'usuarios:perfil' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Mi Perfil
+                        </a>
+                        <a href="{% url 'usuarios:logout' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                            Salir
+                        </a>
                     {% else %}
-                        <a href="{% url 'usuarios:login' %}" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-gray-800 rounded transition-colors">Iniciar Sesión</a>
-                        <a href="{% url 'usuarios:registro' %}" class="block px-3 py-2 mt-1 text-center btn-gold !text-sm">Registro</a>
+                        <a href="{% url 'usuarios:login' %}" class="flex items-center gap-2 px-3 py-2.5 text-gray-300 hover:text-gold hover:bg-gray-800 rounded-lg transition-colors text-sm">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                            Iniciar Sesión
+                        </a>
+                        <a href="{% url 'usuarios:registro' %}" class="block text-center btn-gold !text-sm py-2.5 mx-0">
+                            Prueba gratis 48h →
+                        </a>
                     {% endif %}
                 </div>
             </div>
@@ -87,70 +163,120 @@
 
     {# ─── FLASH MESSAGES ─── #}
     {% if messages %}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2" role="alert" aria-live="polite">
         {% for message in messages %}
-        <div class="mb-3 px-4 py-3 rounded-lg text-sm font-medium
+        <div class="flex items-start justify-between gap-4 px-4 py-3 rounded-lg text-sm font-medium
             {% if message.tags == 'success' %}bg-green-50 text-green-800 border border-green-200
             {% elif message.tags == 'error' %}bg-red-50 text-red-800 border border-red-200
             {% elif message.tags == 'warning' %}bg-yellow-50 text-yellow-800 border border-yellow-200
-            {% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
-            {{ message }}
+            {% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}"
+            data-flash-message>
+            <div class="flex items-center gap-2">
+                {% if message.tags == 'success' %}
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                {% elif message.tags == 'error' %}
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {% elif message.tags == 'warning' %}
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                {% else %}
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {% endif %}
+                {{ message }}
+            </div>
+            <button onclick="this.closest('[data-flash-message]').remove()"
+                    class="opacity-60 hover:opacity-100 transition-opacity shrink-0"
+                    aria-label="Cerrar mensaje">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
         </div>
         {% endfor %}
     </div>
     {% endif %}
 
-    {# ─── MAIN CONTENT ─── #}
+    {# ─── MAIN ─── #}
     <main class="flex-1">
         {% block content %}{% endblock %}
     </main>
 
     {# ─── FOOTER ─── #}
-    <footer class="bg-dark text-gray-400 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer class="bg-dark text-gray-400 mt-auto" style="border-top: 1px solid rgba(212,175,55,0.2); box-shadow: 0 -1px 0 0 rgba(212,175,55,0.08);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+
                 {# Col 1: Marca #}
-                <div>
-                    <h3 class="text-white font-heading text-lg font-bold mb-3">✂️ Salon Hair Studio</h3>
-                    <p class="text-sm leading-relaxed">Software de gestión integral para salones de belleza. Simplifica tu día a día.</p>
+                <div class="md:col-span-2">
+                    <a href="{% url 'core:landing' %}" class="inline-flex items-center gap-3 mb-4 hover:opacity-80 transition-opacity">
+                        <img src="{% static 'img/logo.png' %}" alt="Salon Hair Studio" class="h-10 w-10 rounded-full object-cover">
+                        <span class="font-heading font-bold text-white text-lg">Salon <span class="text-gold">Hair Studio</span></span>
+                    </a>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        El software de gestión integral para peluquerías y centros de estética. Sin comisiones, sin complicaciones.
+                    </p>
+                    <div class="mt-5">
+                        <a href="{% url 'usuarios:registro' %}" class="btn-gold !text-sm !py-2 !px-5 inline-block">
+                            Prueba gratis 48h →
+                        </a>
+                    </div>
                 </div>
-                {# Col 2: Enlaces #}
+
+                {# Col 2: Producto #}
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Navegación</h4>
-                    <ul class="space-y-2 text-sm">
+                    <h4 class="text-white font-semibold text-xs uppercase tracking-widest mb-4">Producto</h4>
+                    <ul class="space-y-2.5 text-sm">
                         <li><a href="{% url 'core:caracteristicas' %}" class="hover:text-gold transition-colors">Características</a></li>
-                        <li><a href="{% url 'planes:listado' %}" class="hover:text-gold transition-colors">Planes</a></li>
+                        <li><a href="{% url 'planes:listado' %}" class="hover:text-gold transition-colors">Planes y precios</a></li>
+                        <li><a href="{% url 'core:demo' %}" class="hover:text-gold transition-colors">Ver demo</a></li>
                         <li><a href="{% url 'blog:listado' %}" class="hover:text-gold transition-colors">Blog</a></li>
-                        <li><a href="{% url 'contacto:contacto' %}" class="hover:text-gold transition-colors">Contacto</a></li>
-                        <li><a href="{% url 'core:sobre_nosotros' %}" class="hover:text-gold transition-colors">Sobre Nosotros</a></li>
                     </ul>
                 </div>
-                {# Col 3: Legal #}
+
+                {# Col 3: Empresa + Legal #}
                 <div>
-                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Legal</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="{% url 'core:aviso_legal' %}" class="hover:text-gold transition-colors">Aviso Legal</a></li>
-                        <li><a href="{% url 'core:privacidad' %}" class="hover:text-gold transition-colors">Política de Privacidad</a></li>
-                        <li><a href="{% url 'core:cookies' %}" class="hover:text-gold transition-colors">Política de Cookies</a></li>
+                    <h4 class="text-white font-semibold text-xs uppercase tracking-widest mb-4">Empresa</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="{% url 'core:sobre_nosotros' %}" class="hover:text-gold transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="{% url 'contacto:contacto' %}" class="hover:text-gold transition-colors">Contacto</a></li>
+                        <li class="pt-2 border-t border-gray-700 mt-2">
+                            <a href="{% url 'core:aviso_legal' %}" class="hover:text-gold transition-colors">Aviso Legal</a>
+                        </li>
+                        <li><a href="{% url 'core:privacidad' %}" class="hover:text-gold transition-colors">Privacidad</a></li>
+                        <li><a href="{% url 'core:cookies' %}" class="hover:text-gold transition-colors">Cookies</a></li>
                     </ul>
                 </div>
+
             </div>
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+
+            <div class="border-t border-gray-700/60 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
                 <p>&copy; 2026 Salon Hair Studio. Todos los derechos reservados.</p>
+                <p>Hecho con ❤️ para el sector de la peluquería.</p>
             </div>
         </div>
     </footer>
 
-    {# ─── MOBILE MENU JS ─── #}
+    {# ─── JS GLOBAL ─── #}
     <script>
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const menu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
+        // ── Menú hamburguesa ──
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        toggle.addEventListener('click', function () {
+            const isOpen = !menu.classList.contains('hidden');
             menu.classList.toggle('hidden');
             iconOpen.classList.toggle('hidden');
             iconClose.classList.toggle('hidden');
+            toggle.setAttribute('aria-expanded', String(!isOpen));
         });
+
+        // ── Auto-dismiss de flash messages a los 5s ──
+        setTimeout(() => {
+            document.querySelectorAll('[data-flash-message]').forEach(el => {
+                el.style.transition = 'opacity 0.4s ease';
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 400);
+            });
+        }, 5000);
     </script>
 
     {% block extra_js %}{% endblock %}

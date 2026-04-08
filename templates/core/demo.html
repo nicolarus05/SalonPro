@@ -4,29 +4,229 @@
 {% block title %}Demo — Salon Hair Studio{% endblock %}
 
 {% block content %}
-<section class="section-padding">
-    <div class="container-narrow text-center">
-        <h1 class="font-heading text-4xl md:text-5xl font-bold text-dark mb-4">Demo de Salon Hair Studio</h1>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto mb-12">
-            Descubre cómo funciona nuestra plataforma con este recorrido visual.
+
+{# ─── HERO ─── #}
+<section class="bg-dark text-white border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+        <span class="inline-block text-gold text-xs font-semibold uppercase tracking-widest mb-3">Míralo antes de comprometerte</span>
+        <h1 class="font-heading text-3xl md:text-4xl font-bold mb-4 leading-tight">
+            Ve cómo funciona SHS<br class="hidden md:block"> en menos de 5 minutos
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg max-w-xl mx-auto">
+            Sin registrarte. Sin instalar nada. Solo una visión real de lo que verás desde el primer día en tu salón.
         </p>
-        <div class="prose max-w-none mb-12">
-            {% get_bloque_texto 'demo_contenido' %}
+    </div>
+</section>
+
+{# ─── BLOQUE DE VÍDEO ─── #}
+<section class="section-padding bg-bg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% get_bloque_texto 'demo_contenido' %}
+
+        {# Contenedor del vídeo — sustituye el src cuando lo tengas #}
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-100 bg-dark group cursor-pointer" id="video-container">
+
+            {# Thumbnail / poster del vídeo #}
+            <img src="https://placehold.co/960x540/111827/D4AF37?text=Demo+Salon+Hair+Studio"
+                 alt="Vista previa del vídeo demo de Salon Hair Studio"
+                 class="w-full h-auto transition-opacity group-hover:opacity-80"
+                 width="960" height="540" loading="lazy"
+                 id="video-thumbnail">
+
+            {# Botón de play centrado #}
+            <div class="absolute inset-0 flex items-center justify-center" id="play-overlay">
+                <button onclick="loadVideo()"
+                        class="w-20 h-20 bg-gold rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform"
+                        aria-label="Reproducir vídeo demo">
+                    <svg class="w-8 h-8 text-dark ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+            </div>
+
+            {# El iframe del vídeo, oculto hasta que se pulse play #}
+            <div id="video-frame" class="hidden aspect-video">
+                {# Cuando tengas el vídeo, sustituye VIDEO_ID por el ID real de YouTube o Vimeo #}
+                {# YouTube: <iframe src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1" ...> #}
+                {# Vimeo:   <iframe src="https://player.vimeo.com/video/VIDEO_ID?autoplay=1" ...> #}
+            </div>
         </div>
-        <div class="bg-card rounded-2xl overflow-hidden shadow-sm">
-            <img src="https://placehold.co/960x540/1F2937/D4AF37?text=V%C3%ADdeo+Demo" alt="Vídeo demo de Salon Hair Studio" class="w-full">
+
+        {# Nota si aún no hay vídeo #}
+        <p class="text-center text-xs text-gray-400 mt-4">
+            Vídeo demo disponible próximamente. Mientras tanto, descubre las funcionalidades más abajo.
+        </p>
+    </div>
+</section>
+
+{# ─── TOUR VISUAL POR PESTAÑAS ─── #}
+<section class="section-padding bg-card">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="font-heading text-3xl font-bold text-dark">Tour por las funcionalidades</h2>
+            <p class="text-gray-500 mt-3">Haz clic en cada sección para ver cómo funciona.</p>
+        </div>
+
+        {# Pestañas #}
+        <div class="flex flex-wrap justify-center gap-2 mb-10" role="tablist">
+            <button onclick="showTab('citas')" id="tab-citas"
+                class="tab-btn active-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all"
+                role="tab" aria-selected="true">
+                Agenda y citas
+            </button>
+            <button onclick="showTab('cobros')" id="tab-cobros"
+                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all"
+                role="tab" aria-selected="false">
+                Cobros y caja
+            </button>
+            <button onclick="showTab('empleados')" id="tab-empleados"
+                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all"
+                role="tab" aria-selected="false">
+                Control de equipo
+            </button>
+            <button onclick="showTab('clientes')" id="tab-clientes"
+                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all"
+                role="tab" aria-selected="false">
+                Fichas de clientes
+            </button>
+        </div>
+
+        {# Paneles de cada pestaña #}
+        <div id="panel-citas" class="tab-panel grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <h3 class="font-heading text-2xl font-bold text-dark mb-3">Agenda visual para todo el equipo</h3>
+                <p class="text-gray-500 leading-relaxed mb-5">Gestiona los turnos de todos tus profesionales en una vista limpia de calendario. Crea, mueve y cancela citas en segundos. Los clientes reciben confirmación automática por email.</p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Vista por día, semana y profesional</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Recordatorios automáticos al cliente</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Completa y cobra en un solo flujo</li>
+                </ul>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+                <img src="https://placehold.co/700x460/FAFAFA/D4AF37?text=Captura+Agenda"
+                     alt="Agenda de Salon Hair Studio" class="w-full h-auto" width="700" height="460" loading="lazy">
+            </div>
+        </div>
+
+        <div id="panel-cobros" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="font-heading text-2xl font-bold text-dark mb-3">Cobros, caja y facturación en un clic</h3>
+                <p class="text-gray-500 leading-relaxed mb-5">Desde que terminas un servicio hasta que tienes el cierre de caja del día, SHS hace los cálculos por ti. Sabe exactamente cuánto ha generado cada empleado sin que tengas que sacar la calculadora.</p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Facturación por empleado automática</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Pago mixto, bonos y deudas integrados</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Cierre de caja diario sin descuadres</li>
+                </ul>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+                <img src="https://placehold.co/700x460/FAFAFA/D4AF37?text=Captura+Cobros"
+                     alt="Módulo de cobros de Salon Hair Studio" class="w-full h-auto" width="700" height="460" loading="lazy">
+            </div>
+        </div>
+
+        <div id="panel-empleados" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <h3 class="font-heading text-2xl font-bold text-dark mb-3">Control total de tu equipo</h3>
+                <p class="text-gray-500 leading-relaxed mb-5">Gestiona horarios, registra entradas y salidas y consulta el rendimiento de cada profesional. Todo queda registrado automáticamente para que puedas tomar decisiones con datos reales.</p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Registro de entrada y salida por empleado</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Informes de asistencia mensuales</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Horarios personalizados por profesional</li>
+                </ul>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+                <img src="https://placehold.co/700x460/FAFAFA/D4AF37?text=Captura+Empleados"
+                     alt="Gestión de empleados de Salon Hair Studio" class="w-full h-auto" width="700" height="460" loading="lazy">
+            </div>
+        </div>
+
+        <div id="panel-clientes" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </div>
+                <h3 class="font-heading text-2xl font-bold text-dark mb-3">La ficha perfecta de cada cliente</h3>
+                <p class="text-gray-500 leading-relaxed mb-5">Accede al historial completo de cada cliente en segundos. Consulta qué servicios ha recibido, qué fórmulas de color usa, sus notas personales y cuánto ha gastado a lo largo del tiempo.</p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Historial de visitas, cobros y bonos</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Notas, fórmulas de color y alergias</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Gestión de deudas y bonos por cliente</li>
+                </ul>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+                <img src="https://placehold.co/700x460/FAFAFA/D4AF37?text=Captura+Clientes"
+                     alt="Fichas de clientes de Salon Hair Studio" class="w-full h-auto" width="700" height="460" loading="lazy">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{# ─── CTA FINAL ─── #}
+<section class="section-padding bg-dark text-white text-center">
+    <div class="max-w-3xl mx-auto px-4">
+        <h2 class="font-heading text-3xl font-bold mb-4">¿Te convence lo que ves?</h2>
+        <p class="text-gray-300 text-lg mb-10">Pruébalo 48 horas gratis, sin tarjeta de crédito y sin compromisos.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="{% url 'usuarios:registro' %}" class="btn-gold text-lg px-10 py-3">Empezar gratis 48h →</a>
+            <a href="{% url 'planes:listado' %}" class="px-10 py-3 rounded-lg border-2 border-white/20 text-white font-semibold hover:border-gold hover:text-gold transition-colors text-lg">Ver planes</a>
         </div>
     </div>
 </section>
 
-<section class="section-padding bg-card">
-    <div class="container-narrow text-center">
-        <h2 class="font-heading text-3xl font-bold mb-4">¿Te ha convencido?</h2>
-        <p class="text-gray-500 mb-8">Elige el plan que mejor se adapte a tu salón.</p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="{% url 'planes:listado' %}" class="btn-gold">Ver Planes</a>
-            <a href="{% url 'contacto:contacto' %}" class="btn-outline">Contactar</a>
-        </div>
-    </div>
-</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ── Toggle vídeo ──
+    function loadVideo() {
+        // Cuando tengas el vídeo, descomenta y rellena:
+        // const frame = document.getElementById('video-frame');
+        // frame.innerHTML = '<iframe class="w-full aspect-video" src="https://www.youtube.com/embed/TU_VIDEO_ID?autoplay=1" frameborder="0" allowfullscreen></iframe>';
+        // frame.classList.remove('hidden');
+        // document.getElementById('play-overlay').classList.add('hidden');
+        // document.getElementById('video-thumbnail').classList.add('hidden');
+        alert('El vídeo demo estará disponible próximamente.');
+    }
+
+    // ── Sistema de pestañas ──
+    function showTab(name) {
+        // Ocultar todos los paneles
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        // Desactivar todos los botones
+        document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active-tab');
+        });
+        // Mostrar el panel seleccionado
+        document.getElementById('panel-' + name).classList.remove('hidden');
+        // Activar el botón seleccionado
+        document.getElementById('tab-' + name).classList.add('active-tab');
+    }
+</script>
+
+<style>
+    .tab-btn {
+        background: transparent;
+        color: #6B7280;
+        border: 2px solid #E5E7EB;
+    }
+    .tab-btn:hover {
+        border-color: #D4AF37;
+        color: #D4AF37;
+    }
+    .active-tab {
+        background: #D4AF37 !important;
+        color: #111827 !important;
+        border-color: #D4AF37 !important;
+    }
+</style>
 {% endblock %}
