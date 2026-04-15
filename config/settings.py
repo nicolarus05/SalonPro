@@ -40,7 +40,6 @@ INSTALLED_APPS = [
     "apps.core.apps.CoreConfig",
     "apps.contacto.apps.ContactoConfig",
     "apps.planes.apps.PlanesConfig",
-    "apps.blog.apps.BlogConfig",
     "apps.usuarios.apps.UsuariosConfig",
     "apps.newsletter.apps.NewsletterConfig",
     "apps.buscador.apps.BuscadorConfig",

@@ -1,8 +1,6 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
-from apps.blog.models import Articulo
-
 
 class PaginasEstaticasSitemap(Sitemap):
     changefreq = "monthly"
@@ -18,7 +16,6 @@ class PaginasEstaticasSitemap(Sitemap):
             "core:cookies",
             "planes:listado",
             "contacto:contacto",
-            "blog:listado",
         ]
 
     def location(self, item):
@@ -28,14 +25,3 @@ class PaginasEstaticasSitemap(Sitemap):
         if item == "core:landing":
             return 1.0
         return 0.8
-
-
-class ArticuloSitemap(Sitemap):
-    changefreq = "weekly"
-    priority = 0.7
-
-    def items(self):
-        return Articulo.objects.filter(estado=Articulo.PUBLICADO)
-
-    def lastmod(self, obj):
-        return obj.actualizado_en

@@ -9,7 +9,7 @@
 
         <form method="get" action="{% url 'buscador:buscar' %}" class="mb-12">
             <div class="flex gap-3">
-                <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Buscar artículos, planes…"
+                <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Buscar planes…"
                        class="flex-1 px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition-colors" required>
                 <button type="submit" class="btn-gold !px-8">Buscar</button>
             </div>
@@ -17,20 +17,6 @@
 
         {% if query %}
         <p class="text-gray-500 mb-8">Resultados para "<strong class="text-dark">{{ query }}</strong>":</p>
-
-        {% if articulos %}
-        <div class="mb-12">
-            <h2 class="font-heading text-2xl font-bold text-dark mb-6">Artículos del blog</h2>
-            <div class="space-y-4">
-                {% for articulo in articulos %}
-                <a href="{{ articulo.get_absolute_url }}" class="card block p-6 hover:shadow-md transition-shadow">
-                    <h3 class="font-heading text-lg font-bold text-dark mb-1 hover:text-gold transition-colors">{{ articulo.titulo }}</h3>
-                    <p class="text-gray-500 text-sm">{{ articulo.extracto }}</p>
-                </a>
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
 
         {% if planes %}
         <div class="mb-12">
@@ -46,7 +32,7 @@
         </div>
         {% endif %}
 
-        {% if not articulos and not planes %}
+        {% if not planes %}
         <div class="text-center py-16">
             <div class="text-4xl mb-4">🔍</div>
             <p class="text-gray-400 text-lg">No se encontraron resultados.</p>

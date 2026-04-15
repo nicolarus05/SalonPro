@@ -8,11 +8,10 @@ from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 
-from .sitemaps import ArticuloSitemap, PaginasEstaticasSitemap
+from .sitemaps import PaginasEstaticasSitemap
 
 sitemaps = {
     "paginas": PaginasEstaticasSitemap,
-    "articulos": ArticuloSitemap,
 }
 
 urlpatterns = [
@@ -27,7 +26,6 @@ urlpatterns = [
     path("ckeditor5/", include("django_ckeditor_5.urls")),
     # Apps del proyecto
     path("", include("apps.core.urls")),
-    path("blog/", include("apps.blog.urls")),
     path("planes/", include("apps.planes.urls")),
     path("contacto/", include("apps.contacto.urls")),
     path("usuarios/", include("apps.usuarios.urls")),

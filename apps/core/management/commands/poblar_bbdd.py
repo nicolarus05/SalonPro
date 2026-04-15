@@ -8,7 +8,6 @@ Uso:
 """
 
 import random
-from datetime import timezone
 
 from django.core.management.base import BaseCommand
 from django.utils.text import slugify
@@ -32,26 +31,16 @@ class Command(BaseCommand):
             default=3,
             help="Número de planes a crear (por defecto: 3).",
         )
-        parser.add_argument(
-            "--articulos",
-            type=int,
-            default=12,
-            help="Número de artículos de blog a crear (por defecto: 12).",
-        )
 
     def handle(self, *args, **options):
-        from apps.blog.models import Articulo, Categoria
         from apps.planes.models import Caracteristica, Plan
 
         if options["limpiar"]:
             self.stdout.write("  Limpiando datos de prueba...")
-            Articulo.objects.all().delete()
-            Categoria.objects.all().delete()
             Plan.objects.all().delete()
             self.stdout.write(self.style.WARNING("  Datos eliminados."))
 
         self._crear_planes(Plan, Caracteristica, options["planes"])
-        self._crear_blog(Categoria, Articulo, options["articulos"])
 
         self.stdout.write(self.style.SUCCESS("\n  Base de datos poblada correctamente."))
 
@@ -102,55 +91,6 @@ class Command(BaseCommand):
             self.stdout.write(f"  Plan creado: {plan.nombre} ({plan.precio_mensual}€/mes)")
 
         self.stdout.write(self.style.SUCCESS(f"  {creados} planes creados."))
-
-    # ------------------------------------------------------------------
-    # Blog
-    # ------------------------------------------------------------------
-    def _crear_blog(self, Categoria, Articulo, cantidad):
-
-        categorias_nombres = [
-            "Gestión de salones",
-            "Marketing para salones",
-            "Tendencias de belleza",
-            "Tecnología y software",
-            "Consejos para propietarios",
-        ]
-
-        categorias = []
-        for nombre in categorias_nombres:
-            slug = self._slug_unico(nombre, Categoria)
-            cat, _ = Categoria.objects.get_or_create(
-                nombre=nombre,
-                defaults={"slug": slug, "descripcion": fake.sentence(nb_words=8)},
-            )
-            categorias.append(cat)
-
-        self.stdout.write(f"  {len(categorias)} categorías listas.")
-
-        creados = 0
-        for _ in range(cantidad):
-            titulo = fake.sentence(nb_words=random.randint(5, 10)).rstrip(".")
-            slug = self._slug_unico(titulo, Articulo)
-
-            parrafos = "\n".join(
-                f"<p>{fake.paragraph(nb_sentences=random.randint(3, 6))}</p>"
-                for _ in range(random.randint(4, 8))
-            )
-
-            Articulo.objects.create(
-                titulo=titulo,
-                slug=slug,
-                categoria=random.choice(categorias),
-                extracto=fake.paragraph(nb_sentences=2)[:400],
-                contenido=parrafos,
-                estado=Articulo.PUBLICADO,
-                meta_title=titulo[:70],
-                meta_description=fake.sentence(nb_words=20)[:160],
-                publicado_en=fake.date_time_this_year(tzinfo=timezone.utc),
-            )
-            creados += 1
-
-        self.stdout.write(self.style.SUCCESS(f"  {creados} artículos de blog creados."))
 
     # ------------------------------------------------------------------
     # Helpers
