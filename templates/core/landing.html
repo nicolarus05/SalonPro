@@ -20,6 +20,7 @@
             <a href="{% url 'planes:listado' %}" class="btn-gold text-lg">Ver Planes</a>
             <a href="{% url 'core:demo' %}" class="btn-outline !border-white !text-white hover:!bg-white hover:!text-dark text-lg">Ver Demo</a>
         </div>
+
     </div>
 </section>
 
@@ -83,47 +84,82 @@
                 Todo el control de tu salón, en una sola pantalla
             </h2>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {# Imagen del software #}
-            <div class="rounded-2xl overflow-hidden shadow-2xl">
-                <img src="https://placehold.co/960x600/1F2937/D4AF37?text=Salon+Hair+Studio" alt="Panel de control de Salon Hair Studio" class="w-full h-auto">
+        {# Bloque 1: Facturación — imagen izquierda #}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+                <img src="{% static 'img/facturacion_blur_final.jpg' %}" alt="Facturación por empleado en Salon Hair Studio" class="w-full h-auto block">
             </div>
-            {# Checkmarks #}
-            <div class="space-y-8">
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center">
-                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-xl font-bold text-dark mb-1">Facturación por empleado</h3>
-                        <p class="text-gray-500 leading-relaxed">Separa automáticamente los ingresos de cada profesional y calcula sus comisiones al instante.</p>
-                    </div>
-                </div>
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center">
-                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-xl font-bold text-dark mb-1">Historial clínico del cliente</h3>
-                        <p class="text-gray-500 leading-relaxed">Guarda fórmulas de color, alergias y servicios anteriores. Sorprende a tus clientes recordando qué se hicieron la última vez.</p>
-                    </div>
-                </div>
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center">
-                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-xl font-bold text-dark mb-1">Sin instalaciones complicadas</h3>
-                        <p class="text-gray-500 leading-relaxed">Funciona en tu ordenador, tablet o móvil. Solo necesitas internet.</p>
-                    </div>
-                </div>
-                <div class="pt-4">
+            <div>
+                <span class="inline-block text-gold text-xs font-semibold uppercase tracking-widest mb-4">Facturación</span>
+                <h3 class="font-heading text-2xl md:text-3xl font-bold text-dark mb-4">Controla cuánto factura cada empleado</h3>
+                <p class="text-gray-500 leading-relaxed mb-6">Separa automáticamente los ingresos de cada profesional por servicios, productos y bonos. Calcula comisiones al instante y compara mes a mes sin hacer un solo cálculo.</p>
+                <ul class="space-y-3">
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Desglose por servicios, productos y bonos</span>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Comparativa automática con el mes anterior</span>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Cálculo automático de comisiones</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        {# Bloque 2: Clientes — imagen derecha #}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+            <div class="order-2 lg:order-1">
+                <span class="inline-block text-gold text-xs font-semibold uppercase tracking-widest mb-4">Gestión de Clientes</span>
+                <h3 class="font-heading text-2xl md:text-3xl font-bold text-dark mb-4">Cada cliente, una ficha completa</h3>
+                <p class="text-gray-500 leading-relaxed mb-6">Guarda fórmulas de color, alergias y servicios anteriores. Sorprende a tus clientes recordando exactamente qué se hicieron la última vez.</p>
+                <ul class="space-y-3">
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Búsqueda instantánea por nombre, teléfono o email</span>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Historial completo de servicios y pagos</span>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Exportación a CSV con un clic</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="order-1 lg:order-2 rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+                <img src="{% static 'img/clientes.png' %}" alt="Gestión de clientes en Salon Hair Studio" class="w-full h-auto block">
+            </div>
+        </div>
+
+        {# Bloque 3: Panel empleado — imagen izquierda #}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+                <img src="{% static 'img/software_blur_apellido.jpg' %}" alt="Panel de empleado en Salon Hair Studio" class="w-full h-auto block">
+            </div>
+            <div>
+                <span class="inline-block text-gold text-xs font-semibold uppercase tracking-widest mb-4">Panel de Empleado</span>
+                <h3 class="font-heading text-2xl md:text-3xl font-bold text-dark mb-4">Cada empleado, su propio panel</h3>
+                <p class="text-gray-500 leading-relaxed mb-6">Asistencia, citas del día, cobros, deudas y caja diaria desde un único lugar. Sin formación, sin complicaciones.</p>
+                <ul class="space-y-3">
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Fichaje de entrada y salida integrado</span>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Resumen de citas y caja del día</span>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-600">Funciona en móvil, tablet y ordenador</span>
+                    </li>
+                </ul>
+                <div class="pt-6">
                     <a href="{% url 'core:demo' %}" class="btn-gold">Ver la demo completa</a>
                 </div>
             </div>

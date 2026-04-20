@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load core_tags %}
+{% load core_tags static %}
 
 {% block title %}Demo — Salon Hair Studio{% endblock %}
 
@@ -27,7 +27,7 @@
         <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-100 bg-dark group cursor-pointer" id="video-container">
 
             {# Thumbnail / poster del vídeo #}
-            <img src="https://placehold.co/960x540/111827/D4AF37?text=Demo+Salon+Hair+Studio"
+            <img src="{% static 'img/agenda_difuminada.jpg' %}"
                  alt="Vista previa del vídeo demo de Salon Hair Studio"
                  class="w-full h-auto transition-opacity group-hover:opacity-80"
                  width="960" height="540" loading="lazy"
@@ -106,7 +106,7 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
-                <img src="https://placehold.co/700x460/FAFAFA/D4AF37?text=Captura+Agenda"
+                <img src="{% static 'img/agenda_difuminada.jpg' %}"
                      alt="Agenda de Salon Hair Studio" class="w-full h-auto" width="700" height="460" loading="lazy">
             </div>
         </div>
@@ -125,7 +125,7 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
-                <img src="https://placehold.co/700x460/FAFAFA/D4AF37?text=Captura+Cobros"
+                <img src="{% static 'img/facturacion_blur_final.jpg' %}"
                      alt="Módulo de cobros de Salon Hair Studio" class="w-full h-auto" width="700" height="460" loading="lazy">
             </div>
         </div>
@@ -144,7 +144,7 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
-                <img src="https://placehold.co/700x460/FAFAFA/D4AF37?text=Captura+Empleados"
+                <img src="{% static 'img/software_blur_apellido.jpg' %}"
                      alt="Gestión de empleados de Salon Hair Studio" class="w-full h-auto" width="700" height="460" loading="lazy">
             </div>
         </div>
@@ -163,7 +163,7 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-100">
-                <img src="https://placehold.co/700x460/FAFAFA/D4AF37?text=Captura+Clientes"
+                <img src="{% static 'img/clientes.png' %}"
                      alt="Fichas de clientes de Salon Hair Studio" class="w-full h-auto" width="700" height="460" loading="lazy">
             </div>
         </div>
